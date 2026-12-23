@@ -1,0 +1,1338 @@
+<!doctype html>
+<html lang="ar-IQ" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; form-action 'none'">
+<title>دار النخيل | إدارة خدمات العاملات</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#173536;--muted:#627677;--line:#e2e9e7;--teal:#00786d;--bg:#f4f7f6;--forest:#082f31;--gold:#f5ce87;--rail:235px;--space:clamp(16px,2vw,36px);--shadow:0 3px 6px #0d473804,0 6px 24px #0d473804}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.5 Dubai,"Segoe UI",Tahoma,Arial,sans-serif;font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:none;padding:0;line-height:1.45;transition:background-color .17s,color .17s,box-shadow .17s,transform .17s}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #67bbac;outline-offset:2px}
+svg{flex:none;vertical-align:middle}
+h1,h2,h3,p{margin:0}
+h1{font-size:26px;line-height:1.4}
+h2{font-size:21px}
+h3{font-size:18px}
+a{color:var(--teal)}
+bdi{display:inline-block}
+small,.small{font-size:14px}
+.muted{color:var(--muted)}
+.amount{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.row,.between,.actions{display:flex;align-items:center;gap:10px}
+.between,.actions{justify-content:space-between;gap:12px;flex-wrap:wrap}
+.actions{margin-top:20px;justify-content:flex-start}
+.stack,.grid2,.grid3,.grid4{display:grid;gap:16px;min-width:0}
+.stack{grid-template-columns:minmax(0,1fr);align-content:start}
+.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.panel{background:white;padding:20px;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:18px;min-width:0}
+.btn,.tag,.link,.chip,.av{display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
+.btn{background:white;color:var(--ink);padding:8px 16px;min-height:42px;font-weight:600;border-radius:11px;border:1px solid #d7e3df;box-shadow:0 1px 2px #05262006;text-decoration:none}
+.btn:hover{background:#f0f7f5;border-color:#aecdc4}
+.btn.primary{background:var(--teal);color:white;border-color:var(--teal)}
+.btn.primary:hover{background:#00645a}
+.btn.danger{color:#ad3535;border-color:#f3dede}
+.btn.danger:hover{background:#fff4f2}
+.btn.sm{padding:5px 11px;min-height:33px;font-size:14px;border-radius:9px}
+.btn.icon{padding:0;width:42px;flex:none}
+.btn.sm.icon{width:33px}
+.btn.sm svg{width:17px;height:17px}
+.link{color:var(--teal);font-weight:600;font-size:15px}
+.link:hover{color:#03453b;text-decoration:underline}
+.tag{border-radius:30px;padding:3px 11px;font-size:14px;font-weight:500;background:#f1f4f5;color:#506164;line-height:1.5}
+.green{background:#e1f6ed;color:#067257}
+.blue{background:#eaf2ff;color:#285ea0}
+.amber{background:#fff2d8;color:#95570c}
+.red{background:#ffeded;color:#ab3434}
+.violet{background:#f1ebfc;color:#67449e}
+.dot:before,.dotonly{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block;flex:none}
+.chip,.av{width:42px;height:42px;border-radius:13px;flex:none}
+.av{width:38px;height:38px;border-radius:50%;font-weight:bold;gap:0;font-size:15px}
+.scroll{overflow:auto;min-width:0}
+table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-size:15px}
+th{color:var(--muted);font-size:14px;background:#f7f9f9;font-weight:500}
+th,td{padding:12px;text-align:right}
+td{border-bottom:1px solid #edf1f0}
+tbody tr:last-child td{border:none}
+tbody tr:hover{background:#f9fbfa}
+tr[onclick]{cursor:pointer}
+label{display:grid;gap:6px;margin:0;font-weight:500;min-width:0}
+input:not([type=checkbox]):not([type=radio]),select,textarea{background:#fff;border:1px solid #d5e0dd;border-radius:10px;width:100%;padding:8px 12px;min-height:43px;min-width:0;font-weight:400}
+input[type=checkbox],input[type=radio]{accent-color:var(--teal);width:17px;height:17px}
+input::placeholder,textarea::placeholder{color:#899797}
+input:disabled,select:disabled{opacity:.7}
+textarea{resize:vertical}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--teal)!important;box-shadow:0 0 0 3px #00867812}
+dialog{width:560px;max-width:95vw;max-height:92dvh;border:0;padding:0;border-radius:21px;box-shadow:0 24px 100px #051f2850;color:var(--ink)}
+dialog::backdrop{background:#071f29a6;backdrop-filter:blur(4px)}
+.dhead{position:sticky;top:0;padding:17px 24px;border-bottom:1px solid var(--line);background:white;z-index:3}
+.dbody{padding:22px 24px;overflow-wrap:anywhere}
+#notice{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);margin:0;top:auto;background:#0b4041;color:white;border:none;padding:13px 24px;font-size:16px;border-radius:14px;box-shadow:0 10px 40px #072b3240;max-width:92vw;z-index:50;pointer-events:none}
+.blank{text-align:center;padding:32px 15px;color:var(--muted)}
+.blank svg{display:block;margin:0 auto 10px;color:#87a29b;width:30px;height:30px}
+#sidebar{width:var(--rail);background:linear-gradient(167deg,#0b3939,#06292f);color:white;height:100dvh;position:fixed;top:0;right:0;display:flex;flex-direction:column;overflow:auto;z-index:6;padding:24px 15px 18px;scrollbar-width:thin;scrollbar-color:#396058 transparent}
+.brand{display:flex;gap:11px;align-items:center;line-height:1.15;padding:0 10px}
+.brand strong{font-size:27px;display:block;color:white}
+.brand small{display:block;color:#b0c9c6;font-size:13px;margin-top:3px}
+.slabel{color:#90adaa;font-size:13px;margin:26px 13px 8px}
+.navitem{width:100%;display:flex;align-items:center;gap:13px;padding:11px 15px;border-radius:12px;margin-bottom:3px;font-size:16px;color:#d5e5e4;text-align:right}
+.navitem svg{color:#9dc3be}
+.navitem:hover{background:#ffffff0c;color:white}
+.navitem.on{background:linear-gradient(115deg,#126459,#157367);color:white;font-weight:bold;box-shadow:inset -3px 0 var(--gold)}
+.navitem.on svg{color:#ffdf9f}
+.navitem .count{margin-right:auto;background:#ffffff19;padding:0 8px;font-size:14px;border-radius:7px;color:white}
+.asidefoot{margin-top:auto;padding-top:22px}
+.demo{padding:14px;background:#ffffff07;border:1px solid #ffffff1c;border-radius:14px;line-height:1.5;margin-bottom:13px;color:#d9ece8}
+.demo .row{font-size:15px;color:#f3d69d}
+.demo small{color:#aec7c1}
+#layout{margin-right:var(--rail)}
+#topbar{min-height:78px;padding:13px var(--space);background:white;display:flex;align-items:center;gap:16px;border-bottom:1px solid var(--line)}
+#topbar .searchkey{margin-right:auto;color:var(--muted);gap:12px;font-weight:400;justify-content:flex-start;width:min(25vw,360px);background:#f7f9f8;border:1px solid #e6edeb;box-shadow:none;font-size:15px}
+kbd{font:12px "Segoe UI",sans-serif;border:1px solid var(--line);background:white;border-radius:6px;margin-right:auto;padding:2px 6px;color:var(--muted);direction:ltr}
+.account{padding-right:16px;border-right:1px solid var(--line);text-align:right;line-height:1.3}
+.account .av{width:42px;height:42px;color:#75541a;background:#f6e8c9;font-size:18px}
+.account small{display:block;font-size:13px}
+#content{max-width:1700px;padding:var(--space);margin:auto}
+#mask,.mobilemenu{display:none}
+.hero{position:relative;color:white;border-radius:22px;overflow:hidden;background:linear-gradient(111deg,#196758 1%,#105450 45%,#093c3d 92%);isolation:isolate;padding:23px 30px}
+.hero .art{position:absolute;bottom:0;left:0;width:53%;max-height:100%;z-index:-1}
+.hero h2{font-size:30px;line-height:1.45}
+.hero .kicker{color:#faD598;font-size:15px;gap:8px;margin-bottom:4px}
+.hero p{font-size:16px;color:#cee3de;margin-top:2px}
+.hero .row:last-child{margin-top:16px;flex-wrap:wrap}
+.gold.btn{background:#f5d395;color:#173532;border-color:#f5d395}
+.gold.btn:hover{background:#ffe4b2}
+.ghost.btn{color:white;background:#ffffff08;border-color:#ffffff47}
+.ghost.btn:hover{background:#ffffff19}
+.metric{padding:17px 19px;position:relative}
+.metric .between{gap:5px;flex-wrap:nowrap;font-weight:500}
+.metric strong{font-size:clamp(26px,2vw,35px);display:block;line-height:1.4;margin:4px 0 0;white-space:nowrap}
+.metric strong small{font-weight:500;font-size:16px;color:var(--muted)}
+.metric .chip{width:38px;height:38px;border-radius:12px}
+.metric p{font-size:14px;color:var(--muted)}
+.dashgrid{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(275px,1fr);gap:16px;align-items:start}
+.dashbox{padding:0;overflow:hidden}
+.dashtitle{padding:16px 20px}
+.dashbox th,.dashbox td{padding:10px}
+.dashbox th:first-child,.dashbox td:first-child{padding-right:20px}
+.dashbox td:last-child{padding-left:15px}
+.dashbox td small{display:block;font-size:13px}
+.driverrow,.choice{display:flex;width:100%;gap:11px;align-items:center;text-align:right;padding:14px 18px;border-top:1px solid #edf1f0}
+.driverrow:hover,.choice:hover{background:#f5faf8}
+.driverrow small,.choice small{display:block}
+.grow{flex:1;min-width:0;overflow-wrap:anywhere}
+.timeline{display:flex;padding:15px 0 8px}
+.stop{flex:1;text-align:center;position:relative;color:#738784;font-size:14px}
+.stop:before{content:"";height:3px;background:#e5ece9;position:absolute;top:14px;right:-50%;width:100%;z-index:0}
+.stop:first-child:before{display:none}
+.stop span{display:flex;width:31px;height:31px;border-radius:50%;align-items:center;justify-content:center;margin:0 auto 6px;background:#edf3f0;position:relative;border:3px solid white}
+.stop.done{color:var(--teal);font-weight:bold}
+.stop.done span,.stop.done:before{background:#128674;color:white}
+.stop.current span{box-shadow:0 0 0 2px #6ebfb0}
+.tripfoot{padding-top:16px;border-top:1px solid var(--line)}
+.tripinfo{padding:15px 20px;border-radius:13px;background:#f4f8f7}
+.tabs{padding:4px;background:#e8efec;border-radius:12px;display:inline-flex;gap:3px;max-width:100%;overflow:auto}
+.tabs button{padding:7px 15px;border-radius:9px;white-space:nowrap}
+.tabs .on{background:white;color:var(--teal);box-shadow:0 1px 4px #102d2920;font-weight:bold}
+.loginbox{min-height:100dvh;display:grid;place-items:center;background:linear-gradient(130deg,#063539,#16665d);padding:24px}
+.loginbox main{max-width:440px;width:100%}
+.loginbox .brand{justify-content:center;margin-bottom:25px}
+.loginbox .panel{padding:28px}
+@media(max-width:1250px){:root{--rail:207px}.metric{padding:14px}.grid4{gap:12px}.dashgrid{grid-template-columns:minmax(0,2fr) minmax(245px,1fr)}.dashbox td,.dashbox th{padding:10px 6px}.driverrow{padding:13px;gap:7px}.dashtitle{padding:16px}.dashbox .av{width:33px;height:33px}}
+@media(max-width:1100px){:root{--rail:0px}#sidebar{display:none;width:235px}body.open #sidebar{display:flex}body.open #mask{display:block;position:fixed;inset:0;background:#08283280;z-index:5}.mobilemenu{display:inline-flex}.hero .art{width:49%}}
+@media(max-width:930px){.dashgrid{grid-template-columns:minmax(0,1fr)}.grid3,.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}#topbar .searchkey{width:43px;padding:0;justify-content:center}.searchkey span,kbd{display:none}.hero .art{width:45%}.hero h2{font-size:25px}}
+@media(max-width:680px){:root{--space:12px}.grid2,.grid3{grid-template-columns:minmax(0,1fr)}.grid4{gap:9px}.stack{gap:13px}.hero{padding:21px}.hero .art{position:relative;display:block;width:calc(100% + 42px);margin:5px -21px -21px;height:auto}.hero .btn{font-size:14px;padding:8px 10px}.metric{padding:12px}.metric .chip{width:27px;height:27px;border-radius:8px}.metric svg{width:17px}.metric .between{font-size:14px}.metric strong{font-size:23px}.metric strong small{font-size:13px}.metric p{font-size:13px}#topbar{gap:7px;min-height:65px;padding-block:10px}#topbar .btn{width:35px;min-height:36px}.account{padding:0;border:none}.account .av{height:35px;width:35px;font-size:14px}.account>span:not(.av),.account>svg{display:none}h1{font-size:20px}h2{font-size:19px}.dbody,.dhead{padding:16px}.panel:not(.dashbox):not(.metric){padding:15px}.tripinfo{padding:12px}.stop{font-size:12px}.stop span{height:25px;width:25px}.stop:before{top:11px}}
+@media print{#sidebar,#topbar,#mask,#notice,button{display:none!important}#layout{margin:0}body{background:white}#content{max-width:none;padding:0}.panel{box-shadow:none}*{print-color-adjust:exact}}
+@media(max-height:900px){
+#sidebar{padding:17px 14px 12px}.slabel{margin:15px 14px 6px}.navitem{padding:8px 14px;margin-bottom:2px}.asidefoot{padding-top:10px}.demo{padding:10px;margin-bottom:9px}
+}
+@media(max-height:790px){
+#sidebar{padding-top:14px}.slabel{margin-top:12px}.navitem{padding-block:7px}.demo{padding:8px 13px;margin-bottom:5px}
+}
+@media(max-height:710px){.demo{display:none}.navitem{padding-block:6px}}
+@media(min-width:681px) and (max-height:860px){
+#topbar{min-height:68px;padding-block:10px}#content{padding-block:18px}
+.hero{padding-block:17px}.hero .row:last-child{margin-top:12px}.hero .art{width:auto;max-width:51%;height:100%}
+.driverarea .hero{padding:13px 22px}.driverarea .hero .kicker{display:none}.driverarea .hero h2{font-size:24px}.driverarea .hero .row:last-child{margin-top:9px}.driverarea .hero .art{max-width:45%;left:2%}
+.driverarea .panel.stack{gap:11px;padding:16px}.driverarea .tripinfo{padding:11px 15px}.driverarea .timeline{padding-top:7px}.driverarea .tripfoot{padding-top:12px}
+.metric{padding-block:13px}
+}
+@media(min-width:681px) and (max-height:720px){
+.driverarea .panel.stack{gap:8px}.driverarea .hero{padding-block:9px}.driverarea .timeline{padding:3px 0}.driverarea .tripinfo{padding-block:7px}
+}
+.hero .art{overflow:visible}
+.tripinfo,.dhead,.dbody,.panel,.hero{overflow-wrap:anywhere}
+@media(max-width:680px){.driverarea .hero .art{display:none}.driverarea .hero{padding:17px}.driverarea .hero .kicker{display:none}.driverarea .panel.stack{gap:10px}.driverarea .tripfoot .btn{font-size:14px}.tabs button{padding-inline:10px}.choice{padding-inline:5px}}
+#notice{right:auto;width:max-content}
+.driverarea .hero .art{left:0}
+@media(max-width:680px){.hero .art{margin:-21px -21px 10px}.hero .kicker{margin-bottom:7px}}
+</style></head>
+<body>
+<div id="app"></div><dialog id="modal"></dialog><div id="notice" popover="manual" role="status" hidden></div>
+<script>
+'use strict';
+
+
+const paths={
+plus:'M5 12h14M12 5v14',minus:'M5 12h14',close:'M6 6l12 12M18 6 6 18',search:'M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0m-2 6 6 6',
+print:'M6 9V3h12v6M6 17H2V9h20v8h-4M6 14h12v7H6zM18 11.5h.1',
+edit:'m15 5 4 4M4 16 17 3q1-1 2 0l2 2q1 1 0 2L8 20l-5 1zM13 21h8',
+trash:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7',
+calendar:'M4 5h16q1 0 1 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 1-2M7 3v4M17 3v4M3 10h18M8 14h1m3 0h1m3 0h1m-9 3h1m3 0h1',
+user:'M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-2q0-5 8-5t8 5v2',
+users:'M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M2 21v-2q0-5 7-5t7 5v2M16 4q6 3 0 7M18 14q4 1 4 7',
+car:'M3 10l2-5q.4-1 2-1h10q1.5 0 2 1l2 5M2 10h20M4 10l-2 3v6h2v1h2v-2h12v2h2v-1h2v-6l-2-3M6 14h2m8 0h2',
+clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',
+check:'m4 12 5 5L20 6',arrow:'M20 12H4m6-6-6 6 6 6',back:'M4 12h16m-6-6 6 6-6 6',chevron:'m6 9 6 6 6-6',
+phone:'M3 4q0-1 2-1h3l2 5-2 2q1 4 6 6l2-2 5 2v4q0 2-4 1Q4 17 3 4Z',
+pin:'M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+wallet:'M20 8V6H5q-4 0-2 4v8q0 2 2 2h15v-4M3 8V6q0-2 2-2l12-2v4M21 10h-6a3 3 0 0 0 0 6h6zM16 13h.1',
+eye:'M2 12q10-16 20 0Q12 28 2 12zM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+settings:'m10 2 4 0 .6 2.5 2 .9 2.4-1.1 2 3.4-2 1.9.4 2.4 2.6 1-1 4-2.7.1-1.5 1.7.4 2.2-4 1.3-1.2-2-2.2-.2-1.8 1.6-3-2.6.9-2.4-1.1-2.2L2 14v-4l2.6-.7 1.2-2.1L5 5l3-2 1.4 1zM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0',
+briefcase:'M2 7h20v14H2zM8 7V3h8v4M2 12q10 4 20 0M12 13v3',
+download:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',
+home:'M3 3h7v8H3zM14 3h7v5h-7zM3 15h7v6H3zM14 12h7v9h-7z',
+bell:'M5 9a7 7 0 1 1 14 0q0 6 2 8H3q2-2 2-8M10 20q2 3 4 0',
+swap:'M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4',filter:'M3 5h18l-7 8v6l-4 2v-8z',more:'M5 12h.1M12 12h.1M19 12h.1',
+receipt:'M5 3l3 2 4-2 4 2 3-2v18l-3-2-4 2-4-2-3 2zM9 10h6m-6 4h4',
+lock:'M4 10h16v11H4zM7 10V7a5 5 0 1 1 10 0v3M12 14v3',
+info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v6M12 7v.4',
+menu:'M3 6h18M3 12h18M3 18h18',
+route:'M7 6h10a3 3 0 0 1 0 6H7a3 3 0 1 0 0 6h10M7 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M22 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0',
+logout:'M10 4h10v16H10M14 12H2m5-5-5 5 5 5',chart:'M3 20h18M6 16v-6m6 6V4m6 12v-4',shield:'M12 2 3 6q0 13 9 16 9-3 9-16zM8 12l3 3 5-6'
+}
+function icon(name){return '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+(paths[name]||paths.info)+'"/></svg>'}
+function brand(){return `<div class="brand"><svg width="47" height="54" viewBox="0 0 50 58" fill="#f2d397" aria-hidden="true">
+<path d="M25 0Q15 14 25 23Q35 14 25 0M23 25Q18 6 2 11Q17 16 23 25M27 25Q32 6 48 11Q33 16 27 25M23 27Q8 14 0 28Q12 23 23 27M27 27Q42 14 50 28Q38 23 27 27M23 29Q8 26 6 43Q13 34 23 29M27 29Q42 26 44 43Q37 34 27 29M25 25L21 48 25 51 29 48Z"/>
+<path d="M12 44L25 54 38 44" stroke="#f2d397" stroke-width="2" fill="none"/></svg><div><strong>دار النخيل</strong><small>لخدمات الأيدي العاملة</small></div></div>`}
+function artwork(){
+let buildings='',windows=''
+for(let i=0;i<34;i++){
+ let h=14+i*37%45,x=i*17,y=161-h
+ buildings+='<path d="M'+x+' 161v-'+h+'h16v'+h+'z" />'
+ for(let j=0;j<Math.floor(h/10);j++)windows+='<path d="M'+(x+4)+' '+(y+5+9*j)+'h3m4 0h2"/>'
+}
+return `<svg class="art" viewBox="0 0 620 206" aria-hidden="true">
+<defs>
+<linearGradient id="sky"><stop stop-color="#317f72"/><stop offset=".8" stop-color="#23695f"/><stop offset="1" stop-color="#145650" stop-opacity="0"/></linearGradient>
+<linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffe3a0"/><stop offset="1" stop-color="#dfa95e"/></linearGradient>
+<linearGradient id="paint" x2="0" y2="1"><stop stop-color="#fffbed"/><stop offset=".7" stop-color="#e2eee7"/><stop offset="1" stop-color="#8dafab"/></linearGradient>
+<g id="palm" fill="currentColor"><path d="M0 0Q-4-55 6-100Q1-47 9 0Z"/><path d="M6-92Q-15-129-44-107Q-23-112 6-92Q-30-110-42-75Q-25-92 6-92Q-29-89-18-53Q-14-78 6-92Q34-76 31-56Q48-89 6-92Q37-93 52-76Q45-110 6-92Q27-114 49-104Q32-129 6-92Q22-124 4-133Q11-118 6-92Q-3-121-25-121Q-7-112 6-92Z"/></g>
+<g id="tower"><path d="M0 0v-62l-4-6h5v-24l4-15 4 15v24h5l-4 6V0z"/><path stroke="#e6ca86" stroke-width="2" d="M0-70h10M1-88h8"/></g>
+<g id="wheel"><circle r="17" fill="#092d32"/><circle r="10" fill="#a7c5bd"/><circle r="6" fill="#36575b"/><circle r="3" fill="#dceae1"/></g></defs>
+<path d="M0 206V85Q96 78 171 105T336 88T540 67L620 206Z" fill="url(#sky)" opacity=".72"/>
+<circle cx="176" cy="99" r="68" fill="url(#sun)"/><circle cx="176" cy="99" r="80" fill="none" stroke="#f5dda1" opacity=".35"/>
+<path stroke="#ffe3ae" stroke-width="2" fill="none" opacity=".75" d="M65 37q7-4 12 2 3-8 11-6m150 5q7-5 12 3 2-8 12-8m-2 18q4-4 9 1 3-5 8-3M314 82q30-2 39 0M49 90h57"/>
+<g fill="#33766c">${buildings}</g><g stroke="#98c0a2" stroke-width="3" opacity=".45">${windows}</g>
+<g fill="#16554f"><use href="#tower" transform="translate(129 151) scale(.93)"/><use href="#tower" transform="translate(220 151) scale(.85)"/><path d="M134 157v-30h11q-5-29 33-42 37 13 32 42h12v30z"/><path d="M178 77v15" stroke="#16554f" stroke-width="3"/><path d="M0 152Q170 147 299 152T544 176L526 189H0Z"/></g>
+<path d="M331 146Q444 130 535 148M360 142v20m45-24v24m45-24v24m43-20v20" fill="none" stroke="#a4c0a0" stroke-width="5"/>
+<use href="#palm" x="82" y="168" color="#0e4b47"/><use href="#palm" transform="translate(20 185) scale(1.29)" color="#083c3d"/>
+<use href="#palm" transform="translate(448 176) scale(.75)" color="#0b4743"/>
+<path d="M0 179Q229 142 544 178L597 206H0Z" fill="#0a3c3e"/>
+<path d="M0 190Q233 159 550 189" fill="none" stroke="#c6d3a5" stroke-width="2" stroke-dasharray="26 22"/>
+<path d="M106 162C78 124 258 151 267 90S415 102 397 50Q389 25 364 57" fill="none" stroke="#fadd99" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 8"/>
+<path d="M365 73Q327 30 365 25Q404 30 365 73" fill="#ffd38a"/><circle cx="365" cy="43" r="8" fill="#105450"/>
+<g transform="translate(140 96) scale(1.04)">
+<ellipse cx="101" cy="83" rx="121" ry="8" fill="#052b30"/>
+<path d="M1 54Q2 46 19 43L43 39 77 13Q82 9 105 9H145Q158 9 170 22L188 40 206 44Q214 47 213 65L208 71H3Q-5 70 1 54" fill="url(#paint)"/>
+<path d="M50 39L82 16Q86 14 112 14L110 37ZM118 14H144Q156 14 174 38L118 37Z" fill="#113e43"/>
+<path d="M58 37L84 17H98L73 37M130 17H143L164 35H149" fill="#52817a"/>
+<path d="M48 41L185 40M61 65H154M114 39V65M71 42V62M160 39L155 59" fill="none" stroke="#7b9b96"/><path stroke="#325455" stroke-width="2.8" d="M100 45h8m34 0h8M2 63h17"/><path d="M2 52 23 49 17 56H1Z" fill="#ffc968"/><path d="M198 47h14v8h-8Z" fill="#ce6649"/>
+<use href="#wheel" x="42" y="69"/><use href="#wheel" x="175" y="69"/>
+</g></svg>`}
+
+
+;
+// Booking calendar uses local wall-clock times, including overnight shifts.
+function bkStamp(date,time='00:00'){
+  return Date.parse(date+'T'+time.slice(0,5)+':00Z')/60000
+}
+function bkDay(date,offset){
+  return new Date((bkStamp(date)+1440*offset)*60000).toISOString().slice(0,10)
+}
+function bkClock(minutes){
+  const h=Math.floor(minutes/60)%24, m=minutes%60
+  return (h%12||12)+':'+String(m).padStart(2,'0')+' '+(h<12?'ص':'م')
+}
+function bkDigits(s){
+  return String(s??'').replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)%16))
+}
+function bkSearchText(s){
+  return bkDigits(s).trim().toLowerCase().replace(/[أإآ]/g,'ا').replace(/ى/g,'ي')
+}
+const bkRef=id=>'#'+String(id).slice(-5)
+const bkStyle=`<style>
+  .bk-filters{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:10px}
+  .bk-filters>*{min-width:0}
+  .bk-note{padding:12px 15px;border-radius:12px;background:var(--bg);line-height:1.8}
+  .bk-block{display:grid;gap:5px}
+  .bk-warn{color:#ae441d;font-size:13px;line-height:1.7}
+  .bk-save{position:sticky;bottom:0;background:white;padding:12px 0 4px;display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+  #bkError:not(:empty){flex:1;min-width:150px}
+  .bk-compact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .bk-compact label{min-width:0}
+  .bk-wide{grid-column:1/-1}
+  #bkForm>.bk-compact{gap:10px 14px}
+  @media(min-width:640px){
+    #bkForm>.bk-compact{grid-template-columns:repeat(6,minmax(0,1fr))}
+    #bkForm>.bk-compact>label:not(.bk-wide,.bk-third){grid-column:span 3}
+    #bkForm>.bk-compact>.bk-third{grid-column:span 2}
+  }
+  @media(max-width:720px){.bk-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:480px){.bk-compact{grid-template-columns:1fr}}
+  @media(max-width:639px){#bkAddress,#bkSelector{grid-column:1/-1}}
+</style>`
+function bookingsPage(){
+  if(user.role==='driver')return ''
+  return bkStyle+`<section class="panel stack">
+    <div class="between"><h2>سجل الحجوزات</h2><button class="btn primary" onclick="bookingForm()">${icon('plus')}حجز جديد</button></div>
+    <div class="bk-filters" oninput="bkRefresh()">
+      <input type="search" id="bkQ" placeholder="بحث بالاسم، الهاتف أو رقم الحجز" aria-label="البحث في الحجوزات">
+      <select id="bkPeriod" aria-label="الفترة"><option value="">كل الفترات</option><option value="day">اليوم</option><option value="next">غداً</option><option value="week">الأيام السبعة المقبلة</option><option value="month">هذا الشهر</option></select>
+      <select id="bkStatus" aria-label="الحالة"><option value="">كل الحالات</option>${states.map((s,i)=>`<option value="${i}">${esc(s)}</option>`).join('')}</select>
+      <select id="bkDue" aria-label="الدفع"><option value="">كل الدفعات</option><option value="due">عليه متبقٍّ</option><option value="paid">مدفوع بالكامل</option></select>
+    </div>
+    <div id="bkResults" class="stack">${bkRows()}</div>
+  </section>`
+}
+function bkRefresh(){
+  $('bkResults').innerHTML=bkRows(bkSearchText($('bkQ').value),$('bkPeriod').value,$('bkStatus').value,$('bkDue').value)
+}
+function bkRows(q='',period='',status='',payment=''){
+  const now=today(), tomorrow=bkDay(now,1), week=bkDay(now,7)
+  const rows=db.bookings.filter(b=>{
+    if(status!==''&&+status!==b.status)return false
+    if(payment&&(b.status===5||(payment==='due')!==(b.price>b.paid)))return false
+    if(period==='day'&&b.date!==now||period==='next'&&b.date!==tomorrow||period==='week'&&(b.date<now||b.date>=week)||period==='month'&&b.date.slice(0,7)!==now.slice(0,7))return false
+    const c=get('customers',b.customer)
+    return !q||bkSearchText([bkRef(b.id),c.name,c.phone,b.address,get('workers',b.worker).name,get('drivers',b.driver).name,b.date].join(' ')).includes(q)
+  }).sort((a,b)=>((a.date<now)-(b.date<now))||((a.date<now?-1:1)*(a.date+a.time).localeCompare(b.date+b.time)))
+  if(!rows.length)return empty('ماكو حجوزات مطابقة')
+  const due=rows.reduce((sum,b)=>sum+(b.status===5?0:b.price-b.paid),0)
+  return `<div class="between small muted"><span>عدد الحجوزات · ${rows.length}</span><span>المتبقي على الزبائن · <b>${money(due)}</b></span></div>
+  <div class="scroll"><table><thead><tr><th>الزبون</th><th>الموعد</th><th>العاملة</th><th>السائق</th><th>الحالة</th><th>الحساب</th><th></th></tr></thead>
+  <tbody>${rows.map(b=>`<tr style="cursor:pointer" onclick="bookingDetail(${b.id})">
+    <td><b>${esc(get('customers',b.customer).name)}</b><div class="muted small"><bdi>${bkRef(b.id)}</bdi></div></td>
+    <td>${b.date===now?'اليوم':b.date===tomorrow?'غداً':`<bdi>${b.date}</bdi>`}<div class="muted small">${clock(b.time)} · ${b.hours} س</div></td>
+    <td>${esc(get('workers',b.worker).name)}</td><td>${esc(get('drivers',b.driver).name)}</td><td>${badge(b.status)}</td>
+    <td>${b.status===5?'—':`<b>${money(b.price)}</b><div class="small muted">${b.price>b.paid?'متبقٍّ '+money(b.price-b.paid):'مدفوع بالكامل'}</div>`}</td>
+    <td><button class="btn sm" aria-label="تفاصيل الحجز ${bkRef(b.id)}">التفاصيل</button></td>
+  </tr>`).join('')}</tbody></table></div>`
+}
+
+// A driver may take other trips while the worker is at the customer's address.
+function bkConflict(b,type,id){
+  const start=bkStamp(b.date,b.time), end=start+60*b.hours
+  return db.bookings.find(other=>{
+    if(other.id===b.id||other.status>=4||other[type]!==id)return false
+    const s=bkStamp(other.date,other.time), e=s+60*other.hours
+    return type==='worker'?start-30<e+30&&end+30>s-30:
+      [start-30,end].some(a=>[s-30,e].some(z=>Math.abs(a-z)<30))
+  })
+}
+function bkSchedule(){
+  const f=$('bkForm').elements
+  return {id:+$('bkForm').dataset.id,worker:+f.worker.value,driver:+f.driver.value,date:f.date.value,time:f.time.value,hours:+f.hours.value}
+}
+function bkCheck(){
+  const b=bkSchedule(), f=$('bkForm').elements
+  if(!f.date.validity.valid||!f.time.validity.valid||!f.hours.validity.valid)return false
+  const start=bkStamp(b.date,b.time), end=start+60*b.hours
+  const info=[]
+  for(const key of ['worker','driver']){
+    const select=f[key]
+    for(const o of select.options){
+      if(!o.value)continue
+      const conflict=bkConflict(b,key,+o.value)
+      o.textContent=get(key+'s',+o.value).name+(conflict?(key==='worker'?' · مشغولة':' · مشغول'):'')
+    }
+    const overlap=bkConflict(b,key,b[key])
+    if(overlap)info.push((key==='worker'?'للعاملة':'للسائق')+' موعد متداخل مع الحجز '+bkRef(overlap.id)+'، غيّر التعيين أو الموعد.')
+  }
+  $('bkTiming').textContent='الانطلاق '+bkClock(start-30)+(b.time<'00:30'?' في اليوم السابق':'')+' · استلام العاملة '+bkClock(end)+(Math.floor(end/1440)>Math.floor(start/1440)?' في اليوم التالي':'')
+  $('bkConflict').textContent=info.join(' ')
+  return !info.length
+}
+function bookingForm(id=0,preset={}){
+  if(user.role==='driver')return
+  const b=id?get('bookings',id):{date:today(),time:String(Math.min(18,Math.max(8,new Date().getHours()+1))).padStart(2,'0')+':00',hours:4,price:4*db.price,paid:0,status:0,...preset}
+  if(b.status!==0)return toast('يمكن تعديل الحجوزات المجدولة فقط')
+  const people=(type,title)=>{
+    const active=db[type+'s'].filter(p=>p.active)
+    const free=active.filter(p=>!bkConflict(b,type,p.id))
+    const selected=b[type]||(free.find(p=>!busy(type+'s',p.id))||free[0])?.id
+    return `<label>${title}<select required name="${type}" onchange="bkCheck()"><option value="">${active.length?'اختر '+title:'لا توجد حسابات مفعّلة'}</option>${active.map(p=>`<option value="${p.id}" ${p.id===selected?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label>`
+  }
+  modal(id?'تعديل الحجز '+bkRef(id):'حجز جديد',bkStyle+`
+    <form id="bkForm" data-id="${id}" onsubmit="event.preventDefault();bkSubmit()">
+    <div class="bk-compact">
+      <label id="bkSelector">الزبون
+        <select name="customer" required onchange="bkCustomer()">
+          <option value="">اختر زبوناً من السجل</option><option value="new" ${db.customers.length?'':'selected'}>＋ إضافة زبون جديد</option>
+          ${db.customers.map(c=>`<option value="${c.id}" ${c.id===b.customer?'selected':''}>${esc(c.name)} · ${esc(c.phone)}</option>`).join('')}
+        </select>
+      </label>
+      <label id="bkAddress">عنوان التوصيل<input name="address" maxlength="180" required placeholder="المنطقة والشارع وأقرب نقطة دالة" value="${esc(b.address||'')}"></label>
+      <div id="bkNew" class="bk-compact bk-wide" style="display:none">
+        <label>اسم الزبون<input name="customerName" maxlength="70" placeholder="الاسم الكامل"></label>
+        <label>رقم الهاتف<input type="tel" name="phone" maxlength="18" dir="ltr" placeholder="07xx xxx xxxx"></label>
+      </div>
+      <label class="bk-third">تاريخ العمل<input type="date" name="date" min="2000-01-01" max="2099-12-31" required value="${b.date}" oninput="bkCheck()"></label>
+      <label class="bk-third">بدء العمل<input type="time" name="time" required value="${b.time}" oninput="bkCheck()"></label>
+      <label class="bk-third">المدة بالساعات<input name="hours" type="number" step=".5" min="1" max="24" required value="${b.hours}" oninput="bkPrice();bkCheck()"></label>
+      ${people('worker','العاملة')}${people('driver','السائق')}
+      <label class="bk-third">المبلغ الكلي (د.ع)<input type="number" name="price" min="0" max="999999999" required value="${b.price}" oninput="bkPrice(true)"></label>
+      <label class="bk-third">المدفوع (د.ع)<input type="number" name="paid" min="0" required value="${b.paid}" oninput="bkPrice(true)"></label>
+      <div class="bk-note bk-third"><span class="muted small">المبلغ المتبقي</span><div><b id="bkBalance"></b></div></div>
+      <div class="bk-wide bk-block bk-note small">
+        <b id="bkTiming"></b><span class="muted">نحجز للعاملة والسائق 30 دقيقة قبل العمل للتوصيل و30 دقيقة بعده للعودة.</span>
+        <span class="muted">سعر الساعة ${money(db.price)} · يمكنك تعديل المبلغ الكلي لهذا الحجز.</span>
+        <span class="bk-warn" id="bkConflict" role="alert"></span>
+      </div>
+      <label class="bk-wide">ملاحظات للسائق (اختياري)<input name="notes" maxlength="300" value="${esc(b.notes||'')}"></label>
+    </div>
+    <div class="bk-save"><div id="bkError" class="bk-warn" role="alert"></div><button type="button" class="btn" onclick="closeModal()">إلغاء</button><button type="submit" class="btn primary">${icon('check')}${id?'حفظ التعديلات':'تأكيد الحجز'}</button></div>
+    </form>`,680)
+  bkCustomer(!!id);bkPrice(true);bkCheck()
+}
+function bkCustomer(keep=false){
+  const f=$('bkForm').elements, add=f.customer.value==='new'
+  $('bkNew').style.display=add?'grid':'none'
+  f.customerName.required=f.phone.required=add
+  if(!keep)f.address.value=get('customers',+f.customer.value).address||''
+}
+function bkPrice(manual=false){
+  const f=$('bkForm').elements
+  if(!manual)f.price.value=Math.round(db.price*f.hours.value)
+  f.paid.max=f.price.value
+  $('bkBalance').textContent=money(f.price.value-f.paid.value)
+}
+function bkSubmit(){
+  const f=$('bkForm').elements,b=bkSchedule(), prior=get('bookings',b.id)
+  if(user.role==='driver'||(b.id&&prior.status!==0))return
+  const fail=msg=>{$('bkError').textContent=msg}
+  if(!bkCheck())return fail('راجع موعد العاملة والسائق قبل الحفظ.')
+  if(!f.address.value.trim())return fail('أدخل عنوان التوصيل.')
+  let customer=+f.customer.value
+  if(f.customer.value==='new'){
+    const phone=bkDigits(f.phone.value).replace(/[\s-]/g,''),name=f.customerName.value.trim()
+    if(!name||!/^\+?\d{8,15}$/.test(phone))return fail('أدخل اسم الزبون ورقم هاتف صحيح.')
+    if(db.customers.some(c=>bkDigits(c.phone).replace(/[\s-]/g,'')===phone))return fail('رقم الهاتف موجود مسبقاً. اختر الزبون من السجل.')
+    customer=uid()
+    db.customers.push({id:customer,name,phone,address:f.address.value.trim(),notes:''})
+  }
+  const updated={...b,customer,address:f.address.value.trim(),price:+f.price.value,paid:+f.paid.value,notes:f.notes.value.trim()}
+  if(b.id)Object.assign(prior,updated)
+  else db.bookings.unshift({...updated,id:uid(),status:0,log:[]})
+  bkDone(b.id?'تم تعديل الحجز':'تم الحجز وإسناد الرحلة إلى '+get('drivers',b.driver).name)
+  if(!b.id&&user.role==='admin')newBookingPreview(db.bookings[0])
+}
+function newBookingPreview(b){
+  clearNotice()
+  const driver=get('drivers',b.driver)
+  modal('تم تأكيد الحجز',`<section class="stack">
+    <div class="row"><span class="chip green">${icon('check')}</span><div><h3>${esc(get('customers',b.customer).name)} · <bdi>${bkRef(b.id)}</bdi></h3><div class="small muted">${dateLabel(b.date)} · ${clock(b.time)}</div></div></div>
+    <div class="tripinfo stack">
+      <div class="between"><span>العاملة</span><b>${esc(get('workers',b.worker).name)}</b></div>
+      <div class="between"><span>السائق</span><b>${esc(driver.name)}</b></div>
+      <div class="row">${icon('pin')}${esc(b.address)}</div>
+    </div>
+    <button class="btn primary" onclick="previewBooking(${b.id})">${icon('car')}عرض الرحلة بحساب السائق</button>
+    <div class="between"><button class="link" onclick="bookingDetail(${b.id})">تفاصيل الحجز ${icon('arrow')}</button><button class="btn sm" onclick="closeModal()">إغلاق</button></div>
+  </section>`,460)
+}
+function previewBooking(id){
+  if(user.role!=='admin')return
+  const b=get('bookings',id)
+  switchTo('drivers',b.driver)
+  focusTrip=id
+  tripView=b.date>today()?'next':'active'
+  render()
+}
+function bkDone(message){
+  save();closeModal();render();toast(message)
+}
+function bookingDetail(id){
+  const b=get('bookings',id),driver=user.role==='driver'
+  if(!b.id||driver&&b.driver!==user.id)return
+  const c=get('customers',b.customer),w=get('workers',b.worker),d=get('drivers',b.driver)
+  const left=b.price-b.paid, start=bkStamp(b.date,b.time),end=start+60*b.hours
+  const item=(title,v)=>`<div class="bk-block"><span class="muted small">${title}</span><b>${v}</b></div>`
+  const next=['بدء التوصيل','تأكيد وصول العاملة','بدء رحلة العودة','تأكيد العودة']
+  modal('تفاصيل الحجز '+bkRef(id),bkStyle+`<div class="stack" style="overflow-wrap:anywhere">
+    <div class="between"><div><h2>${esc(c.name)}</h2><bdi class="muted">${esc(c.phone)}</bdi></div>${badge(b.status)}</div>
+    <div class="row">${icon('pin')}${esc(b.address)}</div>
+    <div class="bk-compact bk-note">
+      ${item('العاملة',esc(w.name))}${item('السائق',esc(d.name))}
+      ${item('موعد العمل',esc(dateLabel(b.date)))}${item('المدة',b.hours+' س · '+clock(b.time)+' – '+bkClock(end))}
+      ${item('الانطلاق من الشركة',bkClock(start-30)+(b.time<'00:30'?' · اليوم السابق':''))}
+      ${item('استلام العاملة للعودة',bkClock(end)+(Math.floor(end/1440)>Math.floor(start/1440)?' · اليوم التالي':''))}
+    </div>
+    ${b.notes?item('ملاحظات الرحلة',esc(b.notes)):''}
+    ${!driver&&b.status!==5?`<div class="between">${item('المبلغ',money(b.price))}${item('المدفوع',money(b.paid))}${item('المتبقي',money(left))}${left?`<button class="btn sm" onclick="bkPayment(${id})">${icon('wallet')}تسجيل دفعة</button>`:'<span class="tag green">مسدّد</span>'}</div>`:''}
+    ${b.log?.length?`<div class="bk-block"><span class="muted small">سجل الرحلة</span>${b.log.map(e=>`<div class="between small">${badge(e.status)}<span class="muted">${esc(e.at)}</span></div>`).join('')}</div>`:''}
+    <div class="between">
+      ${b.status<4?`<button class="btn primary" onclick="advance(${id})">${icon('car')}${next[b.status]}</button>`:''}
+      ${!driver&&b.status===0?`<button class="btn" onclick="bookingForm(${id})">${icon('edit')}تعديل</button><button class="btn" onclick="bkRemove(${id},false)">إلغاء الحجز</button>`:''}
+      ${user.role==='admin'&&(b.status===0||b.status>=4)?`<button class="btn danger" onclick="bkRemove(${id},true)">${icon('trash')}حذف</button>`:''}
+    </div>
+  </div>`,615)
+}
+function bkPayment(id){
+  if(user.role==='driver')return
+  const b=get('bookings',id),max=b.price-b.paid
+  if(!b.id||b.status===5||!(max>0))return
+  modal('تسجيل دفعة · '+bkRef(id),`<form class="stack" onsubmit="event.preventDefault();bkCollect(${id})">
+    <div class="between"><b>${esc(get('customers',b.customer).name)}</b><span>المتبقي ${money(max)}</span></div>
+    <label>مبلغ الدفعة (د.ع)<input required type="number" min="1" id="bkAmount" max="${max}" value="${max}"></label>
+    <div class="row"><button class="btn primary" type="submit">تأكيد الاستلام</button><button type="button" class="btn" onclick="bookingDetail(${id})">رجوع</button></div>
+  </form>`,440)
+}
+function bkCollect(id){
+  const b=get('bookings',id),amount=+$('bkAmount').value
+  if(user.role==='driver'||!b.id||b.status===5||amount<=0||amount>b.price-b.paid)return
+  b.paid+=amount
+  bkDone('تم تسجيل دفعة بقيمة '+money(amount))
+}
+function bkRemove(id,del,confirmAction=false){
+  const b=get('bookings',id)
+  if(!b.id||user.role==='driver'||(del?user.role!=='admin'||(b.status>0&&b.status<4):b.status!==0))return
+  const label=del?'حذف الحجز':'إلغاء الحجز'
+  if(!confirmAction)return modal(label,`<div class="stack">
+    <p>تأكيد ${label} <bdi>${bkRef(id)}</bdi> للزبون ${esc(get('customers',b.customer).name)}؟ ${del?'سيُحذف من السجل والتقارير نهائياً.':'سيبقى في السجل كحجز ملغى.'}</p>
+    ${b.paid?`<p>سيُخصم المدفوع البالغ ${money(b.paid)} من المقبوضات. تأكد من إعادته للزبون أولاً.</p>`:''}
+    <div class="row"><button class="btn danger" onclick="bkRemove(${id},${del},true)">تأكيد ${label}</button><button class="btn" onclick="bookingDetail(${id})">تراجع</button></div>
+  </div>`,450)
+  if(del)db.bookings=db.bookings.filter(r=>r.id!==id)
+  else {b.status=5;b.paid=0}
+  bkDone('تم '+label)
+}
+
+;
+// Customer directory, personnel, and demo accounts.
+const ppTypes = {
+  customers: ['الزبائن', 'زبون', 'customer', 'الاسم أو رقم الهاتف أو العنوان'],
+  workers: ['العاملات', 'عاملة', 'worker', 'اسم العاملة أو رقم الهاتف'],
+  drivers: ['السائقون', 'سائق', 'driver', 'اسم السائق أو السيارة أو الهاتف'],
+  staff: ['حسابات الفريق', 'موظف', '', 'اسم الموظف أو رقم الهاتف']
+};
+function ppAllow(k, write=false) {
+  return Object.hasOwn(ppTypes,k) && (user.role==='admin' ||
+    (user.role==='staff' && k!=='staff' && (!write || k==='customers')));
+}
+function ppHistory(k,id) {
+  if (!ppTypes[k][2]) return [];
+  return db.bookings.filter(b=>b[ppTypes[k][2]]===id).sort((a,b)=>
+    (b.date+b.time).localeCompare(a.date+a.time));
+}
+function ppState(k,p) {
+  if (k==='customers') {
+    const bs=ppHistory(k,p.id).filter(b=>b.status!==5);
+    return bs.some(b=>b.paid<b.price)?'due':bs.length?'clear':'new';
+  }
+  if (!p.active) return 'off';
+  return k!=='staff' && busy(k,p.id)?'busy':'free';
+}
+function ppLabels(k) {
+  if(k==='customers') return {due:'مبلغ متبقٍ', clear:'مسدّد', new:'دون حجوزات'};
+  if(k==='staff') return {free:'نشط',off:'موقوف'};
+  return {free:k==='drivers'?'متاح':'متاحة',busy:k==='drivers'?'في الطريق':'مشغولة',off:'خارج الخدمة'};
+}
+function ppTag(k,p) {
+  const state=ppState(k,p);
+  return `<span class="tag ${({free:'green',busy:'blue',off:'',due:'amber',clear:'green'})[state]||''}">${ppLabels(k)[state]}</span>`;
+}
+function ppName(k,p) {
+  return `<button type="button" class="pp-name row" onclick="ppProfile('${k}',${p.id})">${avatar(p.name)}<span><b>${esc(p.name)}</b><small dir="ltr">${esc(p.phone||'—')}</small></span></button>`;
+}
+function ppBook(k,p) {
+  return k==='customers'||(k!=='staff'&&p.active)
+    ?`<button type="button" class="btn sm" onclick="closeModal();bookingForm(0,{${ppTypes[k][2]}:${p.id}})">${icon('plus')} حجز</button>`:'';
+}
+function ppRows(k,query='',filter='') {
+  if (!ppAllow(k)) return '';
+  const norm=s=>ppDigits(s).toLowerCase().replace(/[أإآ]/g,'ا').replace(/[\s()+-]/g,'');
+  const list=db[k].filter(p=>(!filter||ppState(k,p)===filter)&&
+    norm([p.name,p.phone,p.car,p.address].join(' ')).includes(norm(query)));
+  const admin=user.role==='admin';
+  if (!list.length) return empty(db[k].length?'لا توجد نتائج مطابقة':'لا توجد سجلات بعد');
+  if (k==='drivers') return `<div class="pp-cards">${list.map(p=>{
+    const trips=ppHistory(k,p.id).filter(b=>b.status!==5);
+    const live=trips.filter(b=>b.status>0&&b.status<4);
+    const next=live.find(b=>b.status!==2)||live[0]||trips.filter(b=>b.status===0).pop();
+    return `<article class="panel stack">
+      <div class="between">${ppName(k,p)}${ppTag(k,p)}</div>
+      <div class="pp-car row">${icon('car')}<b>${esc(p.car||'لم تحدد السيارة')}</b></div>
+      <div class="between small"><span class="muted">رحلات اليوم</span><b>${num(trips.filter(b=>b.date===today()).length)}</b></div>
+      ${next?`<button class="pp-trip" onclick="bookingDetail(${next.id})">
+        <span class="between"><b>${esc(get('workers',next.worker).name||'—')}</b>${badge(next.status)}</span>
+        <span class="row small muted">${icon('clock')} ${next.date===today()?'اليوم':dateLabel(next.date)} · ${clock(next.time)} – ${clock(endTime(next))}</span>
+        <span class="row small pp-destination">${icon('pin')}<span>${esc(next.address)}</span></span>
+      </button>`:`<div class="pp-trip muted small">لا توجد رحلات معلّقة</div>`}
+      <div class="row pp-buttons">
+        ${admin&&p.active?`<button class="btn primary sm" onclick="switchTo('drivers',${p.id})">${icon('swap')} تجربة حساب السائق</button>`:ppBook(k,p)}
+        <button class="btn sm" onclick="ppProfile('drivers',${p.id})">التفاصيل</button>
+        ${admin?`<button class="btn sm icon" title="تعديل بيانات السائق" aria-label="تعديل بيانات السائق" onclick="ppForm('drivers',${p.id})">${icon('edit')}</button>`:''}
+      </div>
+    </article>`;
+  }).join('')}</div>`;
+  const cols=k==='customers'?['الزبون','العنوان','الحجوزات','المبلغ المتبقي']:k==='workers'?
+    ['العاملة','التوفر الآن','حجوزات اليوم','الموعد'] : ['الموظف','نوع الحساب','الصلاحيات','حالة الحساب'];
+  return `<div class="panel scroll pp-table"><table><thead><tr>${cols.map(h=>`<th>${h}</th>`).join('')}<th>الإجراءات</th></tr></thead><tbody>${list.map(p=>{
+    const bs=ppHistory(k,p.id).filter(b=>b.status!==5);
+    const due=bs.reduce((n,b)=>n+b.price-b.paid,0);
+    const active=bs.find(b=>b.status>0&&b.status<4)||bs.filter(b=>b.status===0&&b.date>=today()).pop();
+    return `<tr><td>${ppName(k,p)}</td>
+      ${k==='customers'?`<td><div class="pp-addr">${esc(p.address||'—')}</div></td><td>${num(bs.length)}</td><td>${due>0?`<b class="tag amber">${money(due)}</b>`:ppTag(k,p)}</td>`:
+        k==='workers'?`<td>${ppTag(k,p)}</td><td>${num(bs.filter(b=>b.date===today()).length)}</td><td>${active?`<button class="pp-link" onclick="bookingDetail(${active.id})">${active.date===today()?'اليوم':dateLabel(active.date)} · ${clock(active.time)}</button>`:'—'}</td>`:
+        `<td>${p.role==='admin'?'مدير':'موظف حجوزات'} ${p.id===user.id?'<span class="tag blue">أنت</span>':''}</td><td>${p.role==='admin'?'جميع الصلاحيات':'الحجوزات والزبائن'}</td><td>${ppTag(k,p)}</td>`}
+      <td><div class="row">${ppBook(k,p)}<button class="btn sm" onclick="ppProfile('${k}',${p.id})">التفاصيل</button>
+        ${ppAllow(k,true)?`<button class="btn sm icon" title="تعديل" aria-label="تعديل" onclick="ppForm('${k}',${p.id})">${icon('edit')}</button>`:''}
+      </div></td></tr>`;
+  }).join('')}</tbody></table></div>`;
+}
+function ppFilter(k) { $('pp-results').innerHTML=ppRows(k,$('pp-query').value,$('pp-state').value); }
+function peoplePage(k) {
+  if (!ppAllow(k)) return empty('لا تتوفر صلاحية لعرض هذه الصفحة');
+  const [title,singular,,hint]=ppTypes[k];
+  return `<style>
+   .pp-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.pp-head h2{margin-inline-end:auto}
+   #pp-query{width:min(100%,300px)}.pp-head select{width:auto}
+   .pp-name,.pp-link,.pp-trip{border:0;background:none;color:inherit;font:inherit;cursor:pointer;text-align:right;padding:0}
+   .pp-name{text-align:start;max-width:100%;overflow-wrap:anywhere}
+   .pp-name small{display:block;color:var(--muted);text-align:right;letter-spacing:.5px;margin-top:3px;font-size:12px}
+   .pp-name:hover b,.pp-link{color:var(--teal)}.pp-link:hover{text-decoration:underline}
+   .pp-table{padding:0}.pp-table td,.pp-table th{white-space:nowrap}
+   .pp-addr{min-width:130px;max-width:260px;white-space:normal;overflow-wrap:anywhere}
+   .pp-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px}
+   .pp-cards .panel{gap:13px;grid-template-rows:auto auto auto 1fr auto;min-width:0}
+   .pp-car,.pp-trip{overflow-wrap:anywhere;white-space:normal}
+   .pp-car svg,.pp-trip svg{width:17px;height:17px;flex-shrink:0;color:var(--teal)}
+   .pp-trip{border:1px solid var(--line);background:var(--bg);border-radius:14px;display:grid;padding:13px;gap:9px;align-content:center;min-height:114px}
+   button.pp-trip:hover{border-color:var(--teal)}.pp-destination span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+   .pp-trip>*{min-width:0}.pp-buttons{flex-wrap:wrap;gap:8px}.pp-buttons .primary{flex:1}
+   @media(max-width:660px){.pp-head h2{width:100%}#pp-query{flex:1;min-width:140px}.pp-head select{max-width:44%}.panel.pp-table.pp-table{padding:0}}
+  </style><section class="stack">
+    <div class="panel pp-head"><h2>${title} <span class="tag">${num(db[k].length)}</span></h2>
+      <input type="search" id="pp-query" placeholder="${hint}" aria-label="بحث" oninput="ppFilter('${k}')">
+      <select id="pp-state" aria-label="تصفية الحالة" onchange="ppFilter('${k}')"><option value="">كل الحالات</option>${Object.entries(ppLabels(k)).map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select>
+      ${ppAllow(k,true)?`<button class="btn primary" onclick="ppForm('${k}')">${icon('plus')} إضافة ${singular}</button>`:''}
+    </div><div id="pp-results">${ppRows(k)}</div></section>`;
+}
+const ppDialogStyles=`<style>
+   .pp-detail{overflow-wrap:anywhere}.pp-detail .between{gap:9px}.pp-history{display:grid;gap:7px;overflow:auto;max-height:260px}
+   .pp-detail .pp-buttons{flex-wrap:wrap;gap:8px}
+   .pp-history>button{padding:12px;background:var(--bg);border-radius:12px;color:var(--ink);border:1px solid transparent;font:inherit;text-align:right;cursor:pointer}
+   .pp-history>button:hover{border-color:var(--teal)}.pp-hint{background:var(--bg);padding:14px;border-radius:12px;line-height:1.8}
+</style>`;
+function ppProfile(k,id) {
+  if (!ppAllow(k)) return;
+  const p=get(k,id); if(!p.id) return;
+  const records=ppHistory(k,id);
+  const valid=records.filter(b=>b.status!==5);
+  const rest=valid.reduce((n,b)=>n+b.price-b.paid,0);
+  const info=(a,b)=>`<div class="between"><span class="muted">${a}</span><b>${esc(b)}</b></div>`;
+  modal('بيانات '+({customers:'الزبون',workers:'العاملة',staff:'الموظف',drivers:'السائق'})[k],ppDialogStyles+`
+   <section class="stack pp-detail">
+    <div class="between"><div class="row">${avatar(p.name)}<div><h2>${esc(p.name)}</h2><span class="muted" dir="ltr">${esc(p.phone||'—')}</span></div></div>${ppTag(k,p)}</div>
+    <div class="stack pp-hint small">
+      ${k==='customers'?info('العنوان',p.address||'—')+info('المبلغ المتبقي',money(rest)):''}
+      ${k==='drivers'?info('السيارة',p.car||'—'):''}
+      ${k==='staff'?info('الصلاحيات',p.role==='admin'?'مدير · جميع الصلاحيات':'موظف · إدارة الحجوزات والزبائن وعرض العاملات والسائقين'):''}
+      ${k!=='customers'&&user.role==='admin'?info('الراتب الشهري',money(p.salary||0)):''}
+      ${p.notes&&ppAllow(k,true)?info('ملاحظات',p.notes):''}
+      ${k==='drivers'&&user.role==='admin'&&p.active?`<button class="btn primary" onclick="closeModal();switchTo('drivers',${id})">${icon('swap')} تجربة حساب السائق</button>`:''}
+    </div>
+    ${k==='staff'?'':`<h3>سجل الحجوزات <span class="tag">${num(records.length)}</span></h3>
+    <div class="pp-history">${records.map(b=>`<button type="button" onclick="bookingDetail(${b.id})">
+      <span class="between"><b>${esc(get(k==='customers'?'workers':'customers',k==='customers'?b.worker:b.customer).name||'—')}</b>${badge(b.status)}</span>
+      <span class="between small muted"><span>${b.date} · ${clock(b.time)} – ${clock(endTime(b))}</span><span>${money(b.price)}</span></span>
+    </button>`).join('')||'<p class="small muted">لا توجد حجوزات بعد</p>'}</div>`}
+    <div class="row pp-buttons">${ppBook(k,p)}${ppAllow(k,true)?`<button class="btn sm" onclick="ppForm('${k}',${id})">${icon('edit')} تعديل البيانات</button>
+      ${id!==user.id?`<button class="btn sm danger" style="margin-inline-start:auto" onclick="ppRemove('${k}',${id})">${icon('trash')} حذف</button>`:''}`:''}</div>
+   </section>`,590);
+}
+function ppDigits(s) {
+  return String(s??'').replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)%16));
+}
+function ppPhone(s) {
+  return ppDigits(s).replace(/[\s()-]/g,'');
+}
+function ppKey(s) {
+  return ppPhone(s).replace(/^(?:\+964|00964|964)(?=7\d{9}$)/,'0');
+}
+function ppForm(k,id=0) {
+  if(!ppAllow(k,true)) return;
+  const p=id?get(k,id):{active:true,role:'staff',salary:0};
+  if(id&&!p.id) return;
+  const self=id===user.id;
+  const account=k==='staff'||k==='drivers';
+  const txt=(label,field,extra='',limit=70)=>`<label>${label}<input required name="${field}" maxlength="${limit}" value="${esc(p[field]??'')}" ${extra}></label>`;
+  modal(id?'تعديل البيانات':'إضافة '+ppTypes[k][1],ppDialogStyles+`
+    <form id="pp-form" class="stack" autocomplete="off" onsubmit="event.preventDefault();ppSubmit('${k}',${id})">
+      <div class="grid2">
+        ${txt('الاسم الكامل','name','placeholder="الاسم الكامل"')}
+        ${txt('رقم الهاتف','phone','type="tel" dir="ltr" placeholder="07xx xxx xxxx"',20)}
+      </div>
+      ${k==='customers'?txt('العنوان','address','placeholder="المنطقة والشارع وأقرب نقطة دالة"',180):`
+        <div class="grid2">
+          <label>الراتب الشهري (د.ع)<input required name="salary" type="number" min="0" max="999999999" value="${p.salary||0}"></label>
+          <label>الحالة<select name="active" ${self?'disabled':''}><option value="1" ${p.active?'selected':''}>${k==='staff'?'نشط':'ضمن الخدمة'}</option><option value="0" ${p.active?'':'selected'}>${k==='staff'?'موقوف':'خارج الخدمة'}</option></select></label>
+        </div>`}
+      ${account?`<div class="grid2">
+        ${k==='drivers'?txt('السيارة ورقم اللوحة','car','placeholder="مثال، كورولا بيضاء · ١٢٣٤٥"'):
+          `<label>نوع الحساب<select name="role" ${self?'disabled':''}><option value="staff" ${p.role==='staff'?'selected':''}>موظف حجوزات</option><option value="admin" ${p.role==='admin'?'selected':''}>مدير</option></select></label>`}
+        ${txt('رمز الدخول التجريبي','pin','inputmode="numeric" dir="ltr" placeholder="0000"',4)}
+      </div>
+      <div class="pp-hint small">${k==='drivers'?'يظهر للسائق فقط ما أُسند إليه من رحلات التوصيل والعودة.':'للمدير جميع الصلاحيات. يستطيع موظف الحجوزات إدارة الحجوزات والزبائن وعرض العاملات والسائقين.'}
+        <br><span class="muted">اختر رمزًا من 4 أرقام للعرض فقط. يُحفظ على الجهاز ويظهر هنا للمدير، فلا تستخدم رمزًا حقيقيًا.</span></div>`:''}
+      <label>ملاحظات (اختياري)<textarea rows="2" name="notes" maxlength="300">${esc(p.notes||'')}</textarea></label>
+      <div id="pp-error" role="alert" style="color:#aa4426" class="small" hidden></div>
+      <div class="row"><button class="btn primary" type="submit">${icon('check')} ${id?'حفظ التعديلات':account?'إنشاء الحساب':'حفظ البيانات'}</button><button class="btn" type="button" onclick="closeModal()">إلغاء</button></div>
+    </form>`,610);
+}
+function ppFinish(message) {
+  save(); closeModal(); render(); toast(message);
+}
+function ppSubmit(k,id) {
+  if(!ppAllow(k,true)) return;
+  const el=$('pp-form').elements;
+  const field=name=>el.namedItem(name).value.trim();
+  const err=m=>{ $('pp-error').hidden=false; $('pp-error').textContent=m; };
+  const p=id?get(k,id):{};
+  if(id&&!p.id) return;
+  const a={name:field('name'),phone:ppPhone(field('phone')),notes:field('notes')};
+  if(!a.name) return err('أدخل الاسم الكامل.');
+  if(!/^\+?\d{8,15}$/.test(a.phone)) return err('أدخل رقم هاتف صحيحًا من 8 إلى 15 رقمًا.');
+  const account=k==='staff'||k==='drivers';
+  const peers=account?[...db.staff,...db.drivers]:db[k];
+  if(peers.some(o=>o.id!==id&&ppKey(o.phone)===ppKey(a.phone))) return err('رقم الهاتف مسجل مسبقًا باسم آخر.');
+  if(k==='customers') {
+    a.address=field('address');
+    if(!a.address) return err('أدخل عنوان الزبون.');
+  } else {
+    a.salary=+field('salary');
+    a.active=id===user.id||field('active')==='1';
+    if(!a.active&&ppHistory(k,id).some(b=>b.status<4)) return err('توجد حجوزات معلّقة. أكمل الرحلات أو أعد تعيين الحجوزات المجدولة قبل إيقاف الخدمة.');
+  }
+  if(k==='staff') a.role=id===user.id?'admin':field('role');
+  if(k==='drivers') {
+    a.car=field('car');
+    if(!a.car) return err('أدخل بيانات السيارة.');
+  }
+  if(account) {
+    a.pin=ppDigits(field('pin'));
+    if(!/^\d{4}$/.test(a.pin)) return err('رمز الدخول يتكون من أربعة أرقام.');
+  }
+  if(id) Object.assign(p,a);
+  else db[k].unshift({...a,id:uid()});
+  ppFinish(id?'تم حفظ التعديلات':account?'تم إنشاء حساب '+a.name:'تمت إضافة '+a.name);
+}
+function ppRemove(k,id,confirm=false) {
+  if(!ppAllow(k,true)||id===user.id) return;
+  const p=get(k,id); if(!p.id) return;
+  if(ppHistory(k,id).length||db.payroll.some(x=>x.person===id))
+    return modal('سجل مرتبط',`<div class="stack"><p>لا يمكن حذف ${esc(p.name)} لارتباط الاسم بحجوزات أو دفعات رواتب محفوظة.${k!=='customers'?' يمكنك إيقاف الخدمة من شاشة التعديل بعد إتمام الحجوزات المعلّقة.':''}</p>
+      <button class="btn" onclick="ppProfile('${k}',${id})">العودة إلى التفاصيل</button></div>`);
+  if(!confirm) return modal('تأكيد الحذف',`<div class="stack"><p>هل تريد حذف سجل <b>${esc(p.name)}</b> من هذه النسخة؟</p>
+    <div class="row"><button class="btn danger" onclick="ppRemove('${k}',${id},true)">حذف السجل</button>
+    <button class="btn" onclick="ppProfile('${k}',${id})">إلغاء</button></div></div>`);
+  db[k]=db[k].filter(o=>o.id!==id);
+  ppFinish('تم حذف السجل');
+}
+
+;
+function financePage(){return dnFinance.page()}
+function financePrint(){dnFinance.print(today().slice(0,7))}
+const dnFinance=(()=>{
+  let selectedMonth='', tab='expenses'
+  const active=()=>user?.role==='admin'
+  const current=()=>today().slice(0,7)
+  
+const monthTitle = value => new Date(value + '-01T12:00:00').toLocaleDateString('ar-IQ-u-nu-latn',{month:'long',year:'numeric'})
+const sumBy = (rows, key) => rows.reduce((sum,row)=>sum+(Number(row[key])||0),0)
+const safeMonth = month => /^\d{4}-(0[1-9]|1[0-2])$/.test(month)
+const categories = ['وقود','صيانة السيارات','إيجار','اتصالات','مستلزمات','أخرى']
+const day = date => '<bdi>'+date.split('-').reverse().join('/')+'</bdi>'
+
+  const fmt=n=>'<bdi>'+money(n)+'</bdi>'
+  const styles = ` 
+.dnf {display:grid; gap:20px; min-width:0;}
+.dnf *{min-width:0}
+.dnf-head,.dnf-controls,.dnf-menus,.dnf-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dnf-head{justify-content:space-between}
+.dnf-head input[type=month]{width:auto;max-width:100%}
+.dnf-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.dnf-metrics article{padding:20px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:8px}
+.dnf-metrics b{font-size:clamp(20px,1.8vw,29px);line-height:1.4;font-variant-numeric:tabular-nums;letter-spacing:-.4px}
+.dnf-metrics small{font-size:12px;line-height:1.6}
+.dnf-metrics span{font-weight:600}
+.dnf-menus{padding:16px 20px;gap:4px}
+.dnf-menus button{cursor:pointer;background:none;border:0;padding:8px 14px;font-size:14px;border-radius:10px;font-weight:600;color:inherit}
+.dnf-table{overflow:auto}
+.dnf-table table{width:100%;text-align:right;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.dnf-table th,.dnf-table td{white-space:nowrap}
+.dnf-total{padding:16px 20px;display:flex;align-items:center;gap:18px;font-size:13px;flex-wrap:wrap}
+.dnf-total span{display:inline-flex;gap:6px}
+.dnf-actions{gap:6px;flex-wrap:nowrap}
+@media(max-width:1050px){.dnf-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.dnf-metrics article{padding:12px}.dnf-metrics{gap:8px}.dnf-metrics b{font-size:17px}.dnf-menus{padding:10px}.dnf-menus button{font-size:12px;padding:6px 8px}}
+
+    .dnf .panel.dnf-ledger{padding:0;overflow:hidden}
+    .dnf .dnf-metrics article{min-width:0}
+    .dnf .dnf-metrics article:last-child{background:var(--teal);border-color:transparent;color:white}
+    .dnf .dnf-metrics article:last-child small{color:rgba(255,255,255,.84)}
+    .dnf .dnf-metrics article b bdi{white-space:nowrap}
+    .dnf .dnf-head h2{font-size:20px}
+    .dnf .dnf-head input{padding:7px 10px}
+    .dnf .dnf-menus button[aria-selected=true]{color:var(--teal);background:color-mix(in srgb,var(--teal) 9%,white)}
+    .dnf .dnf-menus button:hover{background:var(--bg)}
+    .dnf .dnf-total{border-top:1px solid var(--line)}
+    .dnf .dnf-menus{border-bottom:1px solid var(--line)}
+    .dnf .dnf-menus button{font-family:inherit}
+    .dnf .dnf-total bdi{font-weight:600}
+    @media(min-width:1051px) and (max-width:1250px){.dnf .dnf-metrics article{padding:14px}.dnf .dnf-metrics b{font-size:18px}}
+  `
+  function monthData(m){
+    const exp=db.expenses.filter(row=>row.date.slice(0,7)===m).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id)
+    const jobs=db.bookings.filter(b=>b.date.slice(0,7)===m&&b.status!==5).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time))
+    const tracked=db.payroll.filter(p=>p.month===m)
+    const employees=[['staff','موظف'],['drivers','سائق'],['workers','عاملة']].flatMap(([name,role])=>db[name].flatMap(person=>{
+      const record=tracked.find(x=>x.person===person.id)
+      if(!record&&(!person.active||(!person.salary&&person.role==='admin'))) return []
+      const salary=Number(record?.salary??person.salary??0)
+      const paid=Number(record?.paid||0)
+      return [{name:person.name,person:person.id,role:person.role==='admin'?'مدير':role,salary,paid,due:salary-paid,record}]
+    }))
+    const billed=sumBy(jobs,'price'), received=sumBy(jobs,'paid'), spent=sumBy(exp,'amount'), wages=sumBy(employees,'paid'), owed=sumBy(employees,'due')
+    return {exp,jobs,employees,billed,received,spent,wages,owed,net:received-spent-wages}
+  }
+  function update(message){
+    save()
+    closeModal()
+    render()
+    toast(message)
+  }
+  function change(val){
+    if(!active())return
+    if(safeMonth(val)) selectedMonth=val
+    else if(['expenses','payroll','jobs'].includes(val)) tab=val
+    render()
+  }
+  function table(head,rows){
+    return '<table><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(cell=>'<td>'+cell+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+  }
+  function page(){
+    if(!active()) return ''
+    if(!selectedMonth)selectedMonth=current()
+    const d=monthData(selectedMonth)
+    const kpis=[
+      ['المبالغ المقبوضة',d.received,'عدد الحجوزات '+num(d.jobs.length)],
+      ['المتبقي على الزبائن',d.billed-d.received,'قيمة الحجوزات '+money(d.billed)],
+      ['إجمالي المدفوعات',d.spent+d.wages,'منها رواتب '+money(d.wages)],
+      ['صافي المقبوضات',d.net,'بعد المصروفات والرواتب المدفوعة']
+    ]
+    const tabs=[['expenses','المصروفات'],['payroll','الموظفون والرواتب'],['jobs','مبالغ الحجوزات']]
+    return `<style>${styles}</style>
+    <div class="dnf">
+      <div class="dnf-head">
+        <div class="dnf-controls">
+          <h2>${monthTitle(selectedMonth)}</h2>
+          <input aria-label="شهر الحسابات" type="month" value="${selectedMonth}" min="1900-01" max="2199-12" onchange="dnFinance.change(this.value)">
+        </div>
+        <div class="dnf-controls">
+          <button class="btn" onclick="dnFinance.print()">${icon('print')} طباعة التقرير الشهري</button>
+          <button class="btn primary" onclick="dnFinance.expense()">${icon('plus')} إضافة مصروف</button>
+        </div>
+      </div>
+      <div class="dnf-metrics">${kpis.map(([label,val,hint])=>`<article class="panel"><span>${label}</span><b>${fmt(val)}</b><small class="muted">${hint}</small></article>`).join('')}</div>
+      <div class="panel dnf-ledger">
+        <div class="dnf-menus" role="tablist">${tabs.map(([key,text])=>`<button role="tab" aria-selected="${tab===key}" onclick="dnFinance.change('${key}')">${text}</button>`).join('')}</div>
+        ${ledger(d)}
+      </div>
+    </div>`
+  }
+  const rowStatus=(due,paid)=>due===0?'<span class="tag green">مسدّد</span>':paid>0?'<span class="tag blue">جزئي</span>':'<span class="tag amber">غير مسدّد</span>'
+  const expenseCells=r=>[day(r.date),esc(r.category),`<div style="white-space:normal;overflow-wrap:anywhere;min-width:110px;max-width:390px">${esc(r.notes||'—')}</div>`,fmt(r.amount)]
+  const jobCells=b=>[`<bdi>#${b.id}</bdi>`,day(b.date),esc(get('customers',b.customer).name||'—'),fmt(b.price),fmt(b.paid),fmt(b.price-b.paid)]
+  const payCells=w=>[esc(w.name),w.role,fmt(w.salary),fmt(w.paid),fmt(w.due)]
+  const expenseHead=['التاريخ','الفئة','التفاصيل','المبلغ']
+  const jobHead=['رقم الحجز','التاريخ','الزبون','المبلغ','المقبوض','المتبقي']
+  const payHead=['الاسم','الوظيفة','الراتب','المدفوع','المتبقي']
+  function ledger(d){
+    let head,rows,foot,nothing
+    if(tab==='expenses'){
+      head=[...expenseHead,'الإجراءات']
+      rows=d.exp.map(r=>[...expenseCells(r),`<div class="dnf-actions"><button class="btn sm" onclick="dnFinance.expense(${r.id})">${icon('edit')} تعديل</button><button class="btn icon sm" aria-label="حذف المصروف" title="حذف المصروف" onclick="dnFinance.remove(${r.id})">${icon('trash')}</button></div>`])
+      foot=`<span>مجموع المصروفات ${fmt(d.spent)}</span><span class="muted">لا يشمل الرواتب</span>`
+      nothing='لا توجد مصروفات مسجّلة لهذا الشهر'
+    }else if(tab==='payroll'){
+      head=[...payHead,'الحالة','الإجراء']
+      rows=d.employees.map(w=>[...payCells(w),rowStatus(w.due,w.paid),`<button class="btn sm" onclick="dnFinance.pay(${w.person})">${w.due>0?'صرف راتب':'تعديل'}</button>`])
+      foot=`<span>مجموع الرواتب ${fmt(d.wages+d.owed)}</span><span>المدفوع ${fmt(d.wages)}</span><span>المتبقي ${fmt(d.owed)}</span>`
+      nothing='لا توجد رواتب لهذا الشهر'
+    }else{
+      head=[...jobHead,'الحالة','الإجراء']
+      rows=d.jobs.map(b=>[...jobCells(b),rowStatus(b.price-b.paid,b.paid),`<button class="btn sm" onclick="bookingDetail(${b.id})">عرض الحجز</button>`])
+      foot=`<span>قيمة الحجوزات ${fmt(d.billed)}</span><span>المقبوض ${fmt(d.received)}</span><span class="muted">حسب تاريخ الحجز، باستثناء الحجوزات الملغاة</span>`
+      nothing='لا توجد حجوزات لهذا الشهر'
+    }
+    return `<div class="dnf-table">${rows.length?table(head,rows):empty(nothing)}</div><div class="dnf-total">${foot}</div>`
+  }
+
+  const footer=label=>`<div class="actions"><button class="btn primary" type="submit">${label}</button><button class="btn" type="button" onclick="closeModal()">إلغاء</button></div>`
+  function expense(id=0){
+    if(!active())return
+    const row=db.expenses.find(e=>e.id===id)
+    if(id&&!row)return
+    const date=row?.date||(selectedMonth===current()?today():selectedMonth+'-01')
+    modal(id?'تعديل المصروف':'إضافة مصروف',`<form onsubmit="event.preventDefault();dnFinance.record(this,${id})">
+      <div class="stack">
+        <div class="grid2">
+          <label>التاريخ<input type="date" required name="date" min="1900-01-01" max="2199-12-31" value="${date}"></label>
+          <label>الفئة<select name="category">${categories.map(c=>`<option ${row?.category===c?'selected':''}>${c}</option>`).join('')}</select></label>
+        </div>
+        <label>المبلغ بالدينار العراقي<input type="number" required inputmode="numeric" name="amount" placeholder="25000" min="1" max="999999999" step="1" value="${row?.amount||''}"></label>
+        <label>تفاصيل المصروف<textarea name="notes" rows="2" maxlength="200" placeholder="مثلاً، تعبئة وقود سيارة التوصيل">${esc(row?.notes||'')}</textarea></label>
+      </div>
+      ${footer('حفظ المصروف')}
+    </form>`)
+  }
+  function record(form,id){
+    if(!active()||!form.reportValidity())return
+    const data=Object.fromEntries(new FormData(form))
+    const index=db.expenses.findIndex(row=>row.id===id)
+    if(id&&index===-1)return
+    const row={id:id||uid(),date:data.date,amount:+data.amount,category:data.category,notes:data.notes.trim()}
+    if(index===-1)db.expenses.push(row)
+    else db.expenses[index]=row
+    tab='expenses'
+    selectedMonth=row.date.slice(0,7)
+    update('تم حفظ المصروف')
+  }
+  function remove(id,confirmed=false){
+    if(!active())return
+    const row=db.expenses.find(e=>e.id===id)
+    if(!row)return
+    if(!confirmed) return modal('حذف المصروف',`<p>هل تريد حذف مصروف ${esc(row.category)} بقيمة ${fmt(row.amount)} ليوم ${day(row.date)}؟</p>
+      <div class="actions"><button class="btn danger" onclick="dnFinance.remove(${id},true)">حذف المصروف</button><button class="btn" onclick="closeModal()">إلغاء</button></div>`,430)
+    db.expenses=db.expenses.filter(e=>e.id!==id)
+    update('تم حذف المصروف')
+  }
+  function pay(person){
+    if(!active())return
+    const w=monthData(selectedMonth).employees.find(w=>w.person===person)
+    if(!w)return
+    modal('راتب '+esc(w.name),`<form onsubmit="event.preventDefault();dnFinance.settle(this,${person})">
+      <div class="stack">
+        <div class="between"><b>${monthTitle(selectedMonth)}</b><span class="tag">${w.role}</span></div>
+        <div class="between"><span>سبق صرف ${fmt(w.paid)}</span><span>المتبقي ${fmt(w.due)}</span></div>
+        <label>راتب هذا الشهر بالدينار<input type="number" required min="0" max="999999999" step="1" name="salary" value="${w.salary}" oninput="this.form.elements.paid.max=this.value"></label>
+        <label>إجمالي المدفوع لهذا الشهر بالدينار
+          <div class="row"><input type="number" required min="0" max="${w.salary}" step="1" name="paid" value="${w.paid}"><button type="button" style="white-space:nowrap" class="btn" onclick="this.form.elements.paid.value=this.form.elements.salary.value">صرف كامل</button></div>
+        </label>
+        <p class="muted small">أدخل المجموع شاملاً الدفعات السابقة. ينطبق التعديل على هذا الشهر فقط.</p>
+      </div>
+      ${footer('حفظ الراتب')}
+    </form>`,480)
+  }
+  function settle(form,person){
+    if(!active()||!form.reportValidity())return
+    const w=monthData(selectedMonth).employees.find(w=>w.person===person)
+    if(!w)return
+    const salary=+form.elements.salary.value,paid=+form.elements.paid.value
+    if(paid>salary)return toast('المدفوع يتجاوز الراتب')
+    if(w.record)Object.assign(w.record,{salary,paid})
+    else db.payroll.push({id:uid(),person,month:selectedMonth,salary,paid})
+    update('تم حفظ راتب '+w.name)
+  }
+  function print(m=selectedMonth){
+    if(!active())return
+    const d=monthData(m)
+    const title=monthTitle(m)
+    const paper=document.createElement('div')
+    paper.className='dnf-paper'
+    const summary=[
+      ['قيمة الحجوزات',d.billed],['المقبوض',d.received],['المتبقي على الزبائن',d.billed-d.received],
+      ['المصروفات',d.spent],['الرواتب المدفوعة',d.wages],['صافي المقبوضات',d.net]
+    ]
+    const section=(title,head,rows)=>rows.length?'<h2>'+title+'</h2>'+table(head,rows):''
+    paper.innerHTML=`<style>
+.dnf-paper{display:none}
+@media print{
+  body.dnf-print{display:block!important;background:#fff!important;padding:0!important;margin:0!important;overflow:visible!important;height:auto!important}
+  body.dnf-print>:not(.dnf-paper){display:none!important}
+  body.dnf-print>.dnf-paper{display:block!important;color:#16322d!important;direction:rtl;font-size:10pt!important}
+  .dnf-paper h1{margin:0 0 5pt;font-size:18pt}
+  .dnf-paper h2{margin:18pt 0 4pt;font-size:12pt;break-after:avoid}
+  .dnf-paper table{width:100%;border-collapse:collapse;font-size:9pt}
+  .dnf-paper th,.dnf-paper td{color:inherit;text-align:right;padding:6pt;border-bottom:1px solid #d9e6e1;white-space:normal;overflow-wrap:anywhere}
+  .dnf-paper th{background-color:#eff6f2;print-color-adjust:exact}
+  .dnf-paper tr{break-inside:avoid}
+  .dnf-paper small{display:block;margin-top:8pt}
+}
+</style>
+      <div style="border-bottom:2px solid #16322d;padding-bottom:10pt">
+        <h1>دار النخيل</h1>
+        <b>التقرير الشهري  ·  ${title}</b>
+        <span style="float:left">بالدينار العراقي</span>
+      </div>
+      <h2>الملخص المالي</h2>
+      ${table(summary.map(s=>s[0]),[summary.map(s=>'<bdi>'+num(s[1])+'</bdi>')])}
+      <small>المقبوض من حجوزات الشهر باستثناء الملغاة. يُحتسب الصافي بعد خصم المصروفات والرواتب المدفوعة.</small>
+      ${section('المصروفات',expenseHead,d.exp.map(expenseCells))}
+      ${section('الرواتب',payHead,d.employees.map(payCells))}
+      ${section('الحجوزات',jobHead,d.jobs.map(jobCells))}
+      <small>دار النخيل  ·  نسخة تجريبية  ·  تاريخ الطباعة ${day(today())}</small>`
+    document.body.append(paper)
+    document.body.classList.add('dnf-print')
+    try{window.print()}finally{document.body.classList.remove('dnf-print');paper.remove()}
+  }
+  return {page,change,print,expense,record,remove,pay,settle}
+})();
+
+
+;
+const $=id=>document.getElementById(id)
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const num=n=>Number(n).toLocaleString('en-US')
+const money=n=>num(n)+' د.ع'
+const two=n=>String(n).padStart(2,'0')
+function today(d=new Date()){return d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate())}
+function dateLabel(date){return new Date(date+'T12:00:00').toLocaleDateString('ar-IQ-u-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+const clock=t=>bkClock(bkStamp('2025-01-01',t))
+function endTime(b){return new Date((bkStamp(b.date,b.time)+60*b.hours)*60000).toISOString().slice(11,16)}
+const states=['مجدول','في الطريق','قيد العمل','في طريق العودة','مكتمل','ملغى']
+const steps=['بدء التوصيل','تأكيد وصول العاملة','بدء رحلة العودة','تأكيد العودة للشركة']
+function badge(s){return `<span class="tag dot ${['blue','amber','green','violet','','red'][s]}">${states[s]}</span>`}
+function avatar(n){const words=n.trim().split(/\s+/),initials=words.slice(0,2).map(w=>w[0]).join(' ');return `<span class="av ${['green','blue','amber','violet'][n.charCodeAt(n.length-1)%4]}">${esc(initials)}</span>`}
+const empty=msg=>`<div class="blank">${icon('calendar')}${esc(msg)}</div>`
+const get=(k,id)=>db[k].find(v=>v.id===+id)||{}
+const busy=(k,id)=>db.bookings.some(b=>k==='workers'?b.worker===id&&[1,2,3].includes(b.status):b.driver===id&&[1,3].includes(b.status))
+const uid=()=>++db.sequence
+const storageKey='darAlNakheel.demo.1'
+let db,user,page='',preview=0,workingStore=true,noticeTimeout,tripView='active',focusTrip=0
+function seed(){
+ const day=today(),month=day.slice(0,7)
+ const person=(id,name,salary=0)=>({id,name,salary,phone:'0700000'+String(id).padStart(4,'0'),active:true,notes:''})
+ const staff=[{...person(1,'عمر الراوي'),role:'admin',pin:'1111'},{...person(2,'هدى ناصر',650000),role:'staff',pin:'2222'}]
+ const drivers=['حسن علي','زيد أحمد','مصطفى كريم','سعد جاسم'].map((n,i)=>({...person(11+i,n,700000),car:['كورولا بيضاء · ٢٨٤١','صني فضية · ٣٧٦٢','إلنترا سوداء · ١٢٣٨','يارس بيضاء · ٦٠٢٤'][i],pin:String(3001+i)}))
+ const workers=['مريم حسن','نور سعد','ريتا جوزيف','ليلى باسم','آنا مارتن','سارة سمير','منى خالد','رحاب كمال','دينا عامر','إيمان عادل','لينا قاسم','هبة عمر'].map((n,i)=>person(31+i,n,500000+i%3*50000))
+ const customers=['زينب عادل','أم يوسف','رنا حسين','عبدالله نوري','شذى فاضل','مها ياسين','أحمد سالم','أم زين','فاطمة علي','سيف طارق','علي فؤاد','هديل خليل','عمار سامي','نور عامر','سلمى محمود','محمد عمر'].map((n,i)=>{
+ const address=['المنصور، شارع 14 رمضان','الجادرية، قرب الجامعة','اليرموك، أربع شوارع','الكرادة، داخل','زيونة، شارع الربيعي','حي الجامعة، شارع الربيع','الحارثية، قرب المول','بغداد الجديدة، شارع المسبح','الدورة، شارع 60','الأعظمية، شارع الضباط','السيدية، الشارع التجاري','العامرية، شارع العمل','الكرادة، خارج','الجادرية، شارع الوزراء','المنصور، شارع الأميرات','زيونة، قرب المتنزه'][i]
+ return {...person(61+i,n),address:address+'، دار '+(11+2*i)}
+ })
+ let bookings=[]
+ function add(offset,t,i,w,d,h,s,paid,notes=''){
+  const date=bkDay(day,offset),c=customers[i],price=h*12500
+  const start=bkStamp(date,t),times=[start-30,start,start+60*h,start+60*h+30]
+  bookings.push({id:15000+bookings.length,customer:c.id,worker:31+w,driver:11+d,address:c.address,date,time:t,hours:h,price,paid:paid??price,status:s,notes,log:times.slice(0,s===5?0:s).map((m,j)=>({status:j+1,at:new Date(m*60000).toISOString().slice(0,10)+' · '+bkClock(m)}))})
+ }
+ for(let i=28;i>0;i--)for(let j=0;j<3+i%4;j++)add(-i,two(8+j*2)+':00',(i*3+j)%16,(i+j)%12,j%4,4,4)
+ add(0,'08:00',0,0,3,4,4)
+ add(0,'09:00',1,1,2,4,3,50000)
+ add(0,'10:00',2,2,1,6,2,25000)
+ add(0,'11:30',3,3,3,4,2,0)
+ add(0,'14:00',4,4,1,4,1,0)
+ add(0,'15:30',5,5,0,4,0,25000,'الاتصال بالزبونة عند الوصول إلى باب الدار.')
+ add(0,'16:30',6,6,2,4,0,0)
+ add(0,'17:00',7,7,3,4,0,0)
+ add(0,'18:00',8,8,0,3,0,0)
+ for(let i=1;i<=3;i++)for(let j=0;j<4;j++)add(i,two(9+j*2)+':00',8+i+j,(i+j)%12,j,4,0,0)
+ const expenses=['وقود','صيانة السيارات','اتصالات','مستلزمات'].map((category,i)=>({id:101+i,category,notes:['تعبئة سيارات التوصيل','تبديل زيت السيارة','اشتراك المكتب','مواد تنظيف'][i],amount:[85000,45000,25000,60000][i],date:month+'-'+two(Math.max(1,+day.slice(-2)-i*2))}))
+ return {sequence:16000,staff,drivers,workers,customers,bookings,expenses,price:12500,office:'بغداد، المنصور، شارع الرواد',payroll:[{id:110,person:12,month,salary:700000,paid:250000},{id:111,person:31,month,salary:500000,paid:150000}]}
+}
+function save(){
+ try{localStorage.setItem(storageKey,JSON.stringify(db));workingStore=true}
+ catch(e){workingStore=false}
+}
+function clearNotice(){
+ clearTimeout(noticeTimeout)
+ $('notice').hidePopover?.()
+ $('notice').hidden=true
+}
+function toast(msg){
+ const el=$('notice')
+ el.textContent=workingStore?msg:'الحفظ غير متاح في هذا المتصفح. ستختفي التغييرات عند إغلاق الصفحة.'
+ el.hidden=false
+ if(el.showPopover&&!el.matches(':popover-open'))el.showPopover()
+ clearTimeout(noticeTimeout)
+ noticeTimeout=setTimeout(()=>{el.hidePopover?.();el.hidden=true},workingStore?2900:7000)
+}
+function modal(title,body,width=560){
+ const el=$('modal')
+ el.style.width=width+'px'
+ el.innerHTML=`<div class="dhead between"><h2 id="dtitle">${esc(title)}</h2><button class="btn icon sm" aria-label="إغلاق" onclick="closeModal()">${icon('close')}</button></div><div class="dbody">${body}</div>`
+ el.setAttribute('aria-labelledby','dtitle')
+ if(!el.open)el.showModal()
+ el.scrollTop=0
+}
+function closeModal(){$('modal').close();$('modal').innerHTML=''}
+function advance(id){
+ const b=get('bookings',id)
+ if(!b.id||b.status>=4||user.role==='driver'&&b.driver!==user.id)return
+ if(b.status===0&&busy('workers',b.worker))return toast('العاملة في مهمة أخرى، أكمل عودتها أولاً.')
+ if([0,2].includes(b.status)&&busy('drivers',b.driver))return toast('السائق في الطريق حالياً. أكمل المشوار الجاري أولاً.')
+ let d=new Date()
+ b.log.push({status:++b.status,at:today(d)+' · '+clock(two(d.getHours())+':'+two(d.getMinutes()))})
+ db.lastTrip=id
+ if(user.role==='driver'){
+  focusTrip=id
+  tripView=b.status===4?'finished':'active'
+ }
+ save();closeModal();render()
+ toast(['','بدأ مشوار التوصيل','وصلت العاملة إلى الزبون','بدأت رحلة العودة إلى الشركة','اكتملت الرحلة وعادت العاملة للشركة'][b.status])
+}
+
+
+;
+const byTime=(a,b)=>(a.date+a.time).localeCompare(b.date+b.time)
+const todayJobs=()=>db.bookings.filter(b=>b.date===today()&&b.status!==5).sort(byTime)
+function metric(title,value,unit,note,ico,tone){
+ return `<div class="panel metric"><div class="between"><span>${title}</span><span class="chip ${tone}">${icon(ico)}</span></div><strong>${num(value)} <small>${unit}</small></strong><p>${esc(note)}</p></div>`
+}
+function hero(title,line,buttons){
+ return `<div class="hero">${artwork()}<div class="row kicker">${icon('calendar')}${dateLabel(today())}</div><h2>${esc(title)}</h2><p>${esc(line)}</p><div class="row">${buttons}</div></div>`
+}
+function homePage(){
+ const jobs=todayJobs(),open=jobs.filter(b=>b.status<4),active=open.filter(b=>b.status>0),done=jobs.length-open.length
+ const total=jobs.reduce((s,b)=>s+b.price,0),paid=jobs.reduce((s,b)=>s+b.paid,0)
+ const team=db.workers.filter(p=>p.active),free=team.filter(p=>!busy('workers',p.id))
+ const drivers=db.drivers.filter(d=>d.active)
+ const list=[...active,...open.filter(b=>!b.status),...jobs.filter(b=>b.status===4)]
+ const first=user.name.split(' ')[0]
+ return `<div class="stack">
+ ${hero('أهلاً، '+first,'متابعة حجوزات اليوم ورحلات التوصيل والعودة.',`<button class="btn gold" onclick="bookingForm()">${icon('plus')}حجز جديد</button>${user.role==='admin'?`<button class="btn ghost" onclick="financePrint()">${icon('print')}التقرير الشهري</button>`:`<button class="btn ghost" onclick="go('trips')">${icon('route')}حركة الرحلات</button>`}`)}
+ <div class="grid4">
+ ${metric('حجوزات اليوم',jobs.length,'',done+' مكتملة · '+open.length+' متبقية','calendar','blue')}
+ ${metric('إجمالي اليوم',total,'د.ع','المقبوض '+money(paid),'wallet','green')}
+ ${metric('المبالغ المتبقية',total-paid,'د.ع','حجوزات غير مسدّدة · '+jobs.filter(b=>b.price>b.paid).length+'','receipt','amber')}
+ ${metric('العاملات المتاحات',free.length,'من '+team.length,'قيد العمل أو النقل · '+(team.length-free.length),'users','violet')}
+ </div>
+ ${latestTrip()}
+ <div class="dashgrid">
+ <section class="panel dashbox">
+ <div class="between dashtitle"><h2>جدول اليوم</h2><button class="link" onclick="go('bookings');$('bkPeriod').value='day';bkRefresh()">كل الحجوزات ${icon('arrow')}</button></div>
+ ${!list.length?empty('لا توجد حجوزات لهذا اليوم'):`<div class="scroll"><table>
+ <thead><tr><th>الزبون</th><th>العاملة</th><th>موعد العمل</th><th>الحالة</th><th>المبلغ</th></tr></thead>
+ <tbody>${list.map(b=>{
+ const c=get('customers',b.customer),w=get('workers',b.worker)
+ return `<tr onclick="bookingDetail(${b.id})"><td><button class="row">${avatar(c.name)}<span style="text-align:right"><b>${esc(c.name)}</b><small class="muted">${esc(b.address.split('،')[0].slice(0,17))}</small></span></button></td>
+ <td>${esc(w.name)}</td><td>${clock(b.time)}<small class="muted">${b.hours} ساعات</small></td><td>${badge(b.status)}</td><td class="amount">${money(b.price)}</td></tr>`
+ }).join('')}</tbody></table></div>`}
+ </section>
+ <aside class="stack"><section class="panel dashbox">
+ <div class="between dashtitle"><h2>حركة السائقين</h2><button class="link" onclick="go('drivers')">عرض الكل ${icon('arrow')}</button></div>
+ ${drivers.slice(0,5).map(d=>{
+ const moving=db.bookings.find(b=>b.driver===d.id&&[1,3].includes(b.status))
+ const next=moving||open.find(b=>b.driver===d.id)
+ return `<button class="driverrow" onclick="ppProfile('drivers',${d.id})"><span class="chip ${moving?'blue':'green'}">${icon('car')}</span><span class="grow"><b>${esc(d.name)}</b><small class="muted">${!next?'لا رحلات متبقية':(next.status===3||next.status===2?'عودة':'توصيل')+' · '+esc(next.address.split('،')[0].slice(0,15))}</small></span><span class="tag dot ${moving?'amber':'green'}">${moving?moving.status===3?'عودة':'توصيل':'متاح'}</span></button>`
+ }).join('')||empty('لا يوجد سائقون متاحون')}
+ ${user.role==='admin'&&drivers.length?`<div style="padding:14px 18px"><button class="btn" style="width:100%;color:var(--teal)" onclick="accounts('drivers')">${icon('swap')}تجربة حساب سائق</button></div>`:''}
+ </section>
+ <section class="panel dashbox"><div class="between dashtitle"><h2>توفّر العاملات</h2><button class="link" onclick="go('workers')">عرض الكل ${icon('arrow')}</button></div>
+ <div style="padding:0 18px 18px"><div style="height:9px;display:flex;gap:4px;margin-bottom:9px">${team.map(w=>`<span title="${esc(w.name)}" style="flex:1;border-radius:3px;background:${busy('workers',w.id)?'#f2be6b':'#129584'}"></span>`).join('')}</div>
+ <div class="between small"><span style="color:var(--teal)">متاحة · ${free.length}</span><span style="color:#945e13">مشغولة · ${team.length-free.length}</span></div></div></section>
+ </aside></div></div>`
+}
+function latestTrip(){
+ const b=get('bookings',db.lastTrip)
+ if(!b.id||b.status<1||b.status>4||b.log.at(-1)?.at.slice(0,10)!==today())return ''
+ return `<button class="panel between" onclick="bookingDetail(${b.id})" style="border-right:4px solid var(--teal);padding:13px 18px"><span class="row"><span class="chip green">${icon('route')}</span><span style="text-align:right"><b>آخر تحديث للرحلات · ${esc(get('drivers',b.driver).name)}</b><small class="muted" style="display:block">${esc(get('workers',b.worker).name)} · ${esc(b.address.split('،')[0])} · <bdi>${bkRef(b.id)}</bdi></small></span></span><span class="row">${badge(b.status)}<span class="link">سجل الرحلة ${icon('arrow')}</span></span></button>`
+}
+function tripPage(){
+ const driver=user.role==='driver'
+ const jobs=db.bookings.filter(b=>b.status!==5&&(!driver||b.driver===user.id)).sort(byTime)
+ const live=jobs.filter(b=>b.status<4&&(b.date<=today()||b.status>0)).sort((a,b)=>[2,0,1,0][a.status]-[2,0,1,0][b.status])
+ const groups={active:live,next:jobs.filter(b=>b.status===0&&b.date>today()),finished:jobs.filter(b=>b.status===4).reverse()}
+ for(const list of Object.values(groups))list.sort((a,b)=>(b.id===focusTrip)-(a.id===focusTrip))
+ const tabs={active:'الحالية',next:'القادمة',finished:'المكتملة'}
+ return `<div class="stack driverarea">
+ ${driver?hero('أهلاً، '+user.name.split(' ')[0],user.car,`<button class="btn ghost" onclick="driverInfo()">${icon('user')}بيانات حسابي</button>${preview?`<button class="btn gold" onclick="returnAdmin()">${icon('back')}العودة للمدير</button>`:''}`):''}
+ <div class="between"><div class="tabs">${Object.keys(groups).map(k=>`<button class="${k===tripView?'on':''}" onclick="tripView='${k}';render()">${tabs[k]} · ${groups[k].length}</button>`).join('')}</div>
+ ${driver?`<span class="muted row">${icon('home')}المقر · ${esc(db.office)}</span>`:`<button class="btn primary" onclick="bookingForm()">${icon('plus')} حجز جديد</button>`}</div>
+ ${groups[tripView].length?`<div class="grid2">${groups[tripView].map(tripCard).join('')}</div>`:`<div class="panel">${empty(tripView==='active'?'لا توجد رحلات حالية. يمكنك مراجعة الرحلات القادمة أو المكتملة.':'لا توجد رحلات في هذا القسم')}</div>`}
+ </div>`
+}
+function tripCard(b){
+ const w=get('workers',b.worker),c=get('customers',b.customer),d=get('drivers',b.driver),start=bkStamp(b.date,b.time)
+ const blocked=[0,2].includes(b.status)&&busy('drivers',b.driver)
+ return `<article class="panel stack" style="align-content:stretch;overflow-wrap:anywhere;${focusTrip===b.id?'border-color:#3b9986;box-shadow:0 3px 14px #0e706110':''}">
+ <div class="between"><div class="row">${avatar(w.name)}<div><h3>${esc(w.name)}</h3><div class="small muted">${user.role==='driver'?esc(w.phone):'السائق · '+esc(d.name)}</div></div></div>${badge(b.status)}</div>
+ <div class="between small"><b>${b.date===today()?'اليوم':dateLabel(b.date)}</b><span class="muted">الحجز <bdi>${bkRef(b.id)}</bdi></span></div>
+ <div class="tripinfo stack" style="gap:9px">
+ <div class="row">${icon('pin')}<b>${esc(b.address)}</b></div>
+ <div class="row">${icon('phone')}${esc(c.name)} · <bdi>${esc(c.phone)}</bdi></div>
+ ${b.notes?`<p class="small muted">${esc(b.notes)}</p>`:''}
+ </div>
+ <div class="between">${['الانطلاق','بدء العمل','استلام العاملة'].map((s,i)=>`<div><p class="small muted">${s}</p><b>${bkClock([start-30,start,start+60*b.hours][i])}</b>${i===0&&b.time<'00:30'?' · اليوم السابق':i===2&&Math.floor(start/1440)<Math.floor((start+60*b.hours)/1440)?' · اليوم التالي':''}</div>`).join('')}</div>
+ <div class="timeline">${['مجدول','الانطلاق','الوصول','العودة','اكتمل'].map((s,i)=>`<div class="stop ${i<=b.status?'done':''} ${i===b.status?'current':''}"><span>${i<=b.status?icon('check'):i+1}</span>${s}</div>`).join('')}</div>
+ <div class="between tripfoot"><button class="link" onclick="bookingDetail(${b.id})">تفاصيل الحجز ${icon('arrow')}</button>
+ ${b.status<4?`<button class="btn primary" onclick="advance(${b.id})" ${blocked?'disabled':''}>${icon(b.status%2?'check':'car')}${steps[b.status]}</button>`:`<span class="tag green">${icon('check')}تمت العودة</span>`}
+ ${blocked?'<p class="small muted">يجب إكمال مشوار السائق الجاري أولاً.</p>':''}</div></article>`
+}
+function driverInfo(){
+ modal('حساب السائق',`<div class="stack"><div class="row">${avatar(user.name)}<b>${esc(user.name)}</b></div><div class="row">${icon('phone')}${esc(user.phone)}</div><div class="row">${icon('car')}${esc(user.car)}</div><div class="row">${icon('pin')}مقر الشركة · ${esc(db.office)}</div><button class="btn" onclick="logout()">تسجيل الخروج</button></div>`)
+}
+
+
+
+;
+const roles={admin:'المدير',staff:'موظف الحجوزات',driver:'سائق'}
+const pages={home:['لوحة التحكم','home'],bookings:['الحجوزات','calendar'],trips:['رحلات التوصيل','route'],customers:['الزبائن','users'],workers:['العاملات','briefcase'],drivers:['السائقون','car'],finance:['الحسابات والرواتب','wallet'],staff:['صلاحيات الموظفين','shield'],settings:['الإعدادات','settings']}
+const navFor=()=>user.role==='admin'?Object.keys(pages):user.role==='staff'?Object.keys(pages).slice(0,6):['trips']
+function go(k){
+ if(!navFor().includes(k))return
+ focusTrip=0;clearNotice()
+ page=k;closeModal();tripView='active';document.body.classList.remove('open');render();window.scrollTo(0,0)
+}
+function render(){
+ if(!user)return loginPage()
+ const driver=user.role==='driver'
+ user=driver?{...get('drivers',user.id),role:'driver'}:get('staff',user.id)
+ if(!user.active)return logout()
+ if(!navFor().includes(page))page=navFor()[0]
+ const title=driver?'رحلاتي':pages[page][0]
+ document.title=title+' | دار النخيل'
+ const nav=navFor().map(k=>{
+ const n={home:'العمليات',customers:'إدارة الأفراد',finance:'الإدارة'}[k]
+ return `${n?`<div class="slabel">${n}</div>`:''}<button class="navitem ${page===k?'on':''}" onclick="go('${k}')" ${page===k?'aria-current="page"':''}>${icon(pages[k][1])}${driver?title:pages[k][0]}${k==='bookings'?`<span class="count">${todayJobs().length}</span>`:''}</button>`
+ }).join('')
+ $('app').innerHTML=`<div id="mask" onclick="document.body.classList.remove('open')"></div>
+ <aside id="sidebar">${brand()}<nav>${driver?'<div class="slabel">حساب السائق</div>':''}${nav}
+ ${driver?`<button class="navitem" onclick="driverInfo()">${icon('user')}بياناتي</button>`:''}</nav>
+ <div class="asidefoot">
+ <div class="demo"><div class="row"><span class="dotonly"></span>نسخة العرض</div><small>بيانات تجريبية · بدون إنترنت</small></div>
+ ${preview?`<button class="navitem" onclick="returnAdmin()">${icon('back')}العودة للمدير</button>`:user.role==='admin'?`<button class="navitem" onclick="accounts()">${icon('swap')}تبديل الحساب</button>`:''}
+ <button class="navitem" onclick="logout()">${icon('logout')}تسجيل الخروج</button>
+ </div></aside>
+ <div id="layout"><header id="topbar">
+ <button class="btn icon mobilemenu" onclick="document.body.classList.toggle('open')" aria-label="فتح القائمة">${icon('menu')}</button>
+ <h1>${title}</h1>
+ ${driver?'<div style="margin-right:auto"></div>':`<button class="btn searchkey" aria-label="بحث سريع" onclick="quickSearch()">${icon('search')}<span>بحث سريع...</span><kbd>Ctrl K</kbd></button>`}
+ <button class="btn icon" title="التنبيهات" onclick="alerts()" style="position:relative">${icon('bell')}${alertList().length?'<span style="position:absolute;top:8px;right:9px;background:#e77950;border:1px solid white;width:9px;height:9px;border-radius:50%"></span>':''}</button>
+ <button class="row account" onclick="${user.role==='admin'?'accounts()':driver?'driverInfo()':'staffInfo()'}">${avatar(user.name)}<span><b>${esc(user.name)}</b><small class="muted">${roles[user.role]}${preview?' · معاينة':''}</small></span>${icon('chevron')}</button></header>
+ <main id="content"></main></div>`
+ $('content').innerHTML=({home:homePage,bookings:bookingsPage,finance:financePage,settings:settingsPage,trips:tripPage}[page]||peoplePage)(page)
+}
+function alertList(){
+ const driver=user.role==='driver'
+ return db.bookings.filter(b=>(!driver||b.driver===user.id)&&(b.status<4&&b.date<=today()||!driver&&b.status===4&&b.paid<b.price)).sort(byTime)
+}
+function alerts(){
+ const list=alertList()
+ modal('تنبيهات المتابعة',list.length?list.map(b=>`<button class="choice" onclick="bookingDetail(${b.id})"><span class="chip ${b.status===4?'amber':'green'}">${icon(b.status===4?'wallet':'clock')}</span><span class="grow"><b>${esc(get('workers',b.worker).name)} · ${esc(b.address.split('،')[0])}</b><small class="muted">${b.status===4?'متبقٍ '+money(b.price-b.paid):b.status===2?'استلام العاملة · '+clock(endTime(b)):'بدء العمل · '+clock(b.time)} · ${b.date===today()?'اليوم':b.date}</small></span>${badge(b.status)}</button>`).join(''):empty('لا توجد تنبيهات حالياً'))
+}
+function quickSearch(){
+ if(user.role==='driver')return
+ modal('بحث سريع',`<input id="quick" type="search" placeholder="رقم الحجز، الاسم، المنطقة أو رقم الهاتف" oninput="findQuick(this.value)"><div id="matches" style="margin-top:15px"></div>`)
+ findQuick('');$('quick').focus()
+}
+function findQuick(q){
+ const query=bkSearchText(q)
+ let html=''
+ for(const key of ['customers','workers','drivers']){
+ const rows=query?db[key].filter(p=>bkSearchText([p.name,p.phone,p.car,p.address].join(' ')).includes(query)).slice(0,4):[]
+ if(rows.length)html+=`<h3>${pages[key][0]}</h3>${rows.map(p=>`<button class="choice" onclick="ppProfile('${key}',${p.id})">${avatar(p.name)}<span class="grow">${esc(p.name)}<small class="muted">${esc(p.phone)}</small></span>${icon('arrow')}</button>`).join('')}`
+ }
+ const list=(query?db.bookings.filter(b=>bkSearchText([bkRef(b.id),b.address,get('customers',b.customer).phone,...['worker','driver','customer'].map(k=>get(k+'s',b[k]).name)].join(' ')).includes(query)).sort((a,b)=>b.id-a.id):todayJobs()).slice(0,6)
+ if(list.length)html+=`<h3>${query?'الحجوزات':'حجوزات اليوم'}</h3>${list.map(b=>`<button class="choice" onclick="bookingDetail(${b.id})"><span class="grow">${esc(get('customers',b.customer).name)} · <bdi>${bkRef(b.id)}</bdi><small class="muted">${b.date} · ${clock(b.time)}</small></span>${badge(b.status)}</button>`).join('')}`
+ $('matches').innerHTML=html||empty('لا توجد نتائج مطابقة')
+}
+function accounts(kind){
+ if(user.role!=='admin')return
+ const options=(k)=>db[k].filter(p=>p.active&&p.id!==user.id).map(p=>`<button class="choice" onclick="switchTo('${k}',${p.id})">${avatar(p.name)}<span class="grow"><b>${esc(p.name)}</b><small class="muted">${esc(p.car||roles[p.role])}</small></span>${p.car?`<span class="tag green">رحلات اليوم · ${todayJobs().filter(b=>b.driver===p.id).length}</span>`:''}${icon('arrow')}</button>`).join('')
+ modal(kind?'اختر حساب السائق':'تبديل الحساب',`<div class="stack"><div class="tripinfo">معاينة من حساب المدير. يمكنك العودة للوحة التحكم من «العودة للمدير».</div>
+ <section><h3>السائقون</h3>${options('drivers')||empty('لا توجد حسابات نشطة')}</section>
+ ${!kind?`<section><h3>الموظفون</h3>${options('staff')||empty('لا توجد حسابات أخرى')}</section>`:''}</div>`)
+}
+function switchTo(kind,id){
+ if(user.role!=='admin')return
+ let p=get(kind,id)
+ if(!p.active)return
+ preview=user.id
+ setUser(kind,id)
+}
+function returnAdmin(){
+ if(!preview)return
+ const id=preview;preview=0;setUser('staff',id)
+}
+function setUser(k,id){
+ user=k==='drivers'?{...get(k,id),role:'driver'}:get(k,id)
+ go(user.role==='driver'?'trips':'home')
+}
+function staffInfo(){
+ modal('حساب الموظف',`<div class="stack"><h3>${esc(user.name)}</h3><p>إدارة الحجوزات والزبائن ومتابعة الرحلات وتوفّر العاملات والسائقين.</p>${preview?'<button class="btn primary" onclick="returnAdmin()">العودة للمدير</button>':''}<button class="btn" onclick="logout()">تسجيل الخروج</button></div>`)
+}
+function logout(){
+ clearNotice()
+ closeModal();preview=0;user=null;document.body.classList.remove('open')
+ try{localStorage.setItem(storageKey+'.login','1')}catch(e){}
+ loginPage()
+}
+function loginPage(){
+ document.title='تسجيل الدخول | دار النخيل'
+ const opts=k=>db[k].filter(p=>p.active).map(p=>`<option value="${k}-${p.id}">${esc(p.name)} · ${roles[p.role||'driver']}</option>`).join('')
+ $('app').innerHTML=`<div class="loginbox"><main>${brand()}<form class="panel stack" onsubmit="event.preventDefault();login()">
+ <h1>تسجيل الدخول</h1><label>حساب العرض<select id="loginId" onchange="$('loginCode').value='';$('loginMsg').textContent=''">${opts('staff')}${opts('drivers')}</select></label>
+ <label>رمز الدخول<input type="password" id="loginCode" dir="ltr" placeholder="••••" required maxlength="4" inputmode="numeric" autocomplete="off"></label>
+ <div class="small" id="loginMsg" role="alert" style="color:#ac3131"></div>
+ <button type="submit" class="btn primary">دخول ${icon('arrow')}</button>
+ <details class="small muted"><summary style="cursor:pointer">رموز حسابات العرض الأصلية</summary>
+ <p style="margin-top:8px">عمر الراوي 1111 · هدى ناصر 2222<br>حسن 3001 · زيد 3002 · مصطفى 3003 · سعد 3004</p></details>
+ <p class="muted small">نسخة تجريبية محلية ببيانات وهمية. لا تستخدم معلومات حقيقية.</p></form></main></div>`
+}
+function login(){
+ const [k,id]=$('loginId').value.split('-'),p=get(k,id)
+ if(!p.active||p.pin!==bkDigits($('loginCode').value))return $('loginMsg').textContent='رمز الدخول غير صحيح. راجع الحساب المختار.'
+ try{localStorage.setItem(storageKey+'.login','1')}catch(e){}
+ setUser(k,p.id)
+}
+function settingsPage(){
+ return `<div class="grid2" style="align-items:start">
+ <section class="panel stack">
+ <h2 class="row">${icon('settings')}إعدادات الخدمة</h2>
+ <form class="stack" onsubmit="event.preventDefault();applySettings()">
+ <label>سعر ساعة العمل بالدينار العراقي<input type="number" id="rate" value="${db.price}" min="1" max="10000000" required></label>
+ <p class="muted small">يُحسب مبلغ الحجز الجديد تلقائياً حسب عدد الساعات، ويمكن تعديله لكل حجز.</p>
+ <label>عنوان مقر الانطلاق والعودة<input id="office" required maxlength="140" value="${esc(db.office)}"></label>
+ <div><button class="btn primary">${icon('check')}حفظ الإعدادات</button></div></form></section>
+ <section class="panel stack">
+ <h2 class="row">${icon('info')}نسخة المقابلة</h2>
+ <p>البيانات والرموز تجريبية وتُحفظ في المتصفح على هذا الجهاز، دون اتصال أو مزامنة. لا تدخل بيانات حقيقية.</p>
+ <div class="tripinfo stack"><b>تجربة التوصيل والعودة</b><p>اختر «تبديل الحساب» ثم حسن علي. ابدأ التوصيل وأكّد وصول العاملة، ثم ابدأ العودة وأكّد الرجوع للشركة. ارجع إلى حساب المدير لمراجعة سجل الرحلة.</p><button class="btn" onclick="accounts('drivers')">${icon('swap')}تجربة حساب سائق</button></div>
+ <p class="muted small">للعرض في يوم آخر، يمكنك إعادة تجهيز البيانات بمواعيد اليوم. ستُمسح تعديلاتك المحلية.</p>
+ <div><button class="btn danger" onclick="resetDemo()">إعادة ضبط بيانات العرض</button></div>
+ </section></div>`
+}
+function applySettings(){
+ if(user.role!=='admin')return
+ if(!$('office').value.trim())return toast('أدخل عنوان المقر')
+ db.office=$('office').value.trim();db.price=+$('rate').value;save();toast('تم حفظ الإعدادات')
+}
+function resetDemo(ok=false){
+ if(user.role!=='admin')return
+ if(!ok)return modal('إعادة ضبط بيانات العرض',`<p>سيتم حذف التغييرات والحسابات المضافة واستعادة البيانات الوهمية بتاريخ اليوم. هل تريد المتابعة؟</p><div class="actions"><button class="btn danger" onclick="resetDemo(true)">نعم، إعادة الضبط</button><button class="btn" onclick="closeModal()">إلغاء</button></div>`)
+ db=seed();save();preview=0;try{localStorage.removeItem(storageKey+'.login')}catch(e){};setUser('staff',1);toast('تم تجهيز حجوزات العرض بتاريخ اليوم')
+}
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')document.body.classList.remove('open')
+ if((e.ctrlKey||e.metaKey)&&e.code==='KeyK'&&user&&user.role!=='driver'&&!$('modal').open){e.preventDefault();quickSearch()}
+})
+function init(){
+ let locked=false
+ try{db=JSON.parse(localStorage.getItem(storageKey));locked=localStorage.getItem(storageKey+'.login')==='1'}catch(e){workingStore=false}
+ if(!db){db=seed();save()}
+ if(locked)loginPage()
+ else setUser('staff',1)
+ if(!workingStore)toast('')
+}
+init()
+
+
+</script></body></html>
